@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BIB = Path("/root/autodl-tmp/My-Latex-Space/CV_yawen/publications.bib")
 SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_BIB
 TARGET = ROOT / "publications.js"
+LINKS = json.loads((Path(__file__).resolve().parent / "publication_links.json").read_text(encoding="utf-8"))
 
 SHORT_VENUES = {
     "International Conference on Machine Learning": "ICML",
@@ -50,7 +51,8 @@ def parse(text):
                     field_depth -= 1
                 i += 1
             fields[field.group(1).lower()] = clean(block[value_start:i - 1])
-        venue = fields.get("booktitle") or fields.get("journal") or "Manuscript"
+        link = LINKS.get(match.group(1).strip())
+        venue = (link or {}).get("venue") or fields.get("booktitle") or fields.get("journal") or "Manuscript"
         short = next((abbr for name, abbr in SHORT_VENUES.items() if name.lower() in venue.lower()), venue)
         authors = []
         for author in fields.get("author", "").split(" and "):
@@ -59,13 +61,18 @@ def parse(text):
                 surname, given = author.split(",", 1)
                 author = given.strip() + " " + surname.strip()
             authors.append(author)
+        if short == "arXiv" or venue == "Manuscript":
+            continue
+        if not link:
+            raise ValueError(f"No verified publication page for {match.group(1).strip()}")
         records.append({
             "key": match.group(1).strip(),
             "title": fields.get("title", ""),
             "authors": ", ".join(authors),
             "venue": venue,
             "shortVenue": short,
-            "year": int(fields.get("year", "0")),
+            "year": link.get("year", int(fields.get("year", "0"))),
+            "url": link["url"],
         })
     return sorted(records, key=lambda pub: (-pub["year"], pub["title"].casefold()))
 

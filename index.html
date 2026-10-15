@@ -22,9 +22,9 @@
       <a class="wordmark" href="#top" aria-label="Yawen Wang, back to top"><span class="mark">YW<span class="mark-dot">.</span></span><span class="wordmark-name">Yawen Wang <span>王亚文</span></span></a>
       <nav class="nav" aria-label="Main navigation">
         <a href="#about" data-i18n="navAbout">About</a>
-        <a href="#research" data-i18n="navResearch">Research</a>
         <a href="#publications" data-i18n="navPublications">Publications</a>
-        <a href="#experience" data-i18n="navExperience">Experience</a>
+        <a href="#projects" data-i18n="projects">Projects</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
       <div class="header-actions">
         <button class="language-switch" type="button" id="language-switch" aria-label="Switch language">中文</button>
@@ -44,6 +44,12 @@
           <a class="button-primary" href="#publications"><span data-i18n="exploreWork">Explore my work</span><span aria-hidden="true">↗</span></a>
           <a class="text-link" href="mailto:yawen2018@iscas.ac.cn"><span data-i18n="emailMe">Email me</span><span aria-hidden="true">↗</span></a>
         </div>
+        <div class="profile-links" aria-label="Academic and personal profiles">
+          <a href="https://orcid.org/0000-0003-2854-4889" target="_blank" rel="noopener noreferrer">ORCID <span aria-hidden="true">↗</span></a>
+          <span>Google Scholar <small data-i18n="linkPending">link pending</small></span>
+          <span>DBLP <small data-i18n="linkPending">link pending</small></span>
+          <span>GitHub <small data-i18n="linkPending">link pending</small></span>
+        </div>
         <p class="hero-affiliation"><span class="affiliation-icon" aria-hidden="true">✳</span><span data-i18n="affiliation">Institute of Software, Chinese Academy of Sciences · Beijing</span></p>
       </div>
       <div class="hero-visual">
@@ -57,32 +63,23 @@
       <div class="shell section-grid">
         <div class="section-aside"><span class="section-index">01 / <span data-i18n="navAbout">About</span></span></div>
         <div>
-          <p class="overline" data-i18n="aboutOverline">A little about me</p>
-          <h2 id="about-title" data-i18n="aboutTitle">Building confidence in intelligent software.</h2>
-          <div class="about-columns">
-            <p data-i18n="aboutText1">I am a Special Research Assistant (Postdoctoral Fellow) at the Institute of Software, Chinese Academy of Sciences. I received my Ph.D. in Software Engineering from the University of Chinese Academy of Sciences.</p>
-            <p data-i18n="aboutText2">My work connects software engineering and artificial intelligence: testing agents in complex environments, diagnosing failures, and making AI systems easier to understand and trust. My research has appeared at ICSE, FSE, ISSTA, TSE, TOSEM, AAAI, ACL, and ICML.</p>
-          </div>
-          <div class="metrics" aria-label="Research at a glance">
-            <div><strong>20+</strong><span data-i18n="metricPapers">CCF A/B papers</span></div>
-            <div><strong>16</strong><span data-i18n="metricLead">First / corresponding author papers</span></div>
-            <div><strong>8</strong><span data-i18n="metricPatents">Patents</span></div>
-            <div><strong>1</strong><span data-i18n="metricAward">International paper award</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="research-section section-pad" id="research" aria-labelledby="research-title">
-      <div class="shell section-grid">
-        <div class="section-aside"><span class="section-index">02 / <span data-i18n="navResearch">Research</span></span></div>
-        <div>
-          <p class="overline" data-i18n="researchOverline">Research directions</p>
-          <h2 id="research-title" data-i18n="researchTitle">Questions I work on.</h2>
-          <div class="research-list">
-            <article class="research-item"><span class="research-number">01</span><div><h3 data-i18n="research1Title">Agent testing</h3><p data-i18n="research1Text">How can we reveal failures in autonomous and multi-agent systems before they affect real users?</p></div><span class="research-arrow" aria-hidden="true">↗</span></article>
-            <article class="research-item"><span class="research-number">02</span><div><h3 data-i18n="research2Title">Software quality assurance</h3><p data-i18n="research2Text">How can testing, requirements analysis, and user feedback make software more dependable?</p></div><span class="research-arrow" aria-hidden="true">↗</span></article>
-            <article class="research-item"><span class="research-number">03</span><div><h3 data-i18n="research3Title">AI interpretability</h3><p data-i18n="research3Text">How can we understand why an AI agent fails and turn that explanation into a useful fix?</p></div><span class="research-arrow" aria-hidden="true">↗</span></article>
+          <p class="overline" data-i18n="aboutOverline">About & research</p>
+          <h2 id="about-title" data-i18n="aboutTitle">Making intelligent software more reliable.</h2>
+          <p class="about-summary" data-i18n="aboutText1">I am a Special Research Assistant (Postdoctoral Fellow) at the Institute of Software, Chinese Academy of Sciences. I received my Ph.D. in Software Engineering from the University of Chinese Academy of Sciences.</p>
+          <p class="about-summary" data-i18n="aboutText2">My research focuses on agent testing, software quality assurance, and AI interpretability. I develop methods to expose failures, understand their causes, and improve complex intelligent systems.</p>
+          <div class="about-detail-grid">
+            <div class="about-detail" id="research">
+              <h3 data-i18n="researchOverline">Research interests</h3>
+              <ul>
+                <li data-i18n="research1Title">Agent testing</li>
+                <li data-i18n="research2Title">Software quality assurance</li>
+                <li data-i18n="research3Title">AI interpretability</li>
+              </ul>
+            </div>
+            <div class="about-detail">
+              <h3 data-i18n="academicService">Academic service</h3>
+              <p data-i18n="reviewer">Reviewer for TSE, AAAI, ACL, and EMNLP.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -90,7 +87,7 @@
 
     <section class="projects-section section-pad" id="projects" aria-labelledby="projects-title">
       <div class="shell section-grid">
-        <div class="section-aside"><span class="section-index">03 / <span data-i18n="projects">Projects</span></span></div>
+        <div class="section-aside"><span class="section-index">02 / <span data-i18n="projects">Projects</span></span></div>
         <div>
           <p class="overline" data-i18n="projectsOverline">From questions to systems</p>
           <h2 id="projects-title" data-i18n="projectsTitle">Research in practice.</h2>
@@ -106,44 +103,17 @@
 
     <section class="publications-section section-pad" id="publications" aria-labelledby="publications-title">
       <div class="shell section-grid">
-        <div class="section-aside"><span class="section-index">04 / <span data-i18n="navPublications">Publications</span></span></div>
+        <div class="section-aside"><span class="section-index">03 / <span data-i18n="navPublications">Publications</span></span></div>
         <div>
-          <p class="overline" data-i18n="publicationsOverline">Selected &amp; complete list</p>
-          <div class="heading-row"><h2 id="publications-title" data-i18n="publicationsTitle">Selected work.</h2><span class="pub-count" id="pub-count"></span></div>
-          <p class="section-lead" data-i18n="publicationsLead">A selection of recent work, followed by the complete list from my CV bibliography. * marks co-first or corresponding authorship as recorded in the CV.</p>
-          <div id="featured-publications" class="featured-publications"></div>
+          <p class="overline" data-i18n="publicationsOverline">Research output</p>
+          <div class="heading-row"><h2 id="publications-title" data-i18n="publicationsTitle">Publications.</h2><span class="pub-count" id="pub-count"></span></div>
+          <p class="section-lead" data-i18n="publicationsLead">Peer-reviewed papers, grouped by publication year. * denotes co-first or corresponding authorship.</p>
           <div class="all-publications">
-            <div class="all-pubs-header"><h3 data-i18n="allPublications">All publications</h3><span data-i18n="sortNote">Newest first</span></div>
             <div class="publication-tools">
               <label class="search-wrap"><span class="sr-only" data-i18n="searchLabel">Search publications</span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="publication-search" type="search" autocomplete="off" placeholder="Search title, author, venue…"></label>
-              <label class="filter-wrap"><span class="sr-only" data-i18n="filterLabel">Filter by year</span><select id="year-filter"><option value="all">All years</option></select></label>
             </div>
             <div id="publication-list" class="publication-list" aria-live="polite"></div>
-            <button id="show-more" class="show-more" type="button" hidden></button>
             <p id="no-results" class="no-results" hidden data-i18n="noResults">No publications match your search.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="experience-section section-pad" id="experience" aria-labelledby="experience-title">
-      <div class="shell section-grid">
-        <div class="section-aside"><span class="section-index">05 / <span data-i18n="navExperience">Experience</span></span></div>
-        <div>
-          <p class="overline" data-i18n="experienceOverline">Background &amp; recognition</p>
-          <h2 id="experience-title" data-i18n="experienceTitle">The path so far.</h2>
-          <div class="experience-columns">
-            <div><h3 class="column-heading" data-i18n="positions">Positions &amp; education</h3>
-              <div class="timeline-item"><span>2022 — <span data-i18n="present">Present</span></span><div><h4 data-i18n="role">Special Research Assistant (Postdoctoral Fellow)</h4><p data-i18n="iscas">Institute of Software, Chinese Academy of Sciences · Beijing</p></div></div>
-              <div class="timeline-item"><span>2016 — 2022</span><div><h4 data-i18n="phd">Ph.D., Software Engineering</h4><p data-i18n="ucas">University of Chinese Academy of Sciences · Beijing</p></div></div>
-              <div class="timeline-item"><span>2012 — 2016</span><div><h4 data-i18n="bachelor">B.S., Computer Science and Technology</h4><p data-i18n="jlu">Jilin University · Changchun</p></div></div>
-            </div>
-            <div><h3 class="column-heading" data-i18n="selectedHonors">Selected honors</h3>
-              <div class="honor-item"><span>2023</span><div><h4 data-i18n="honor2023">Outstanding Paper Award (First Prize)</h4><p data-i18n="honor2023Source">First National “Zhibo” Forum</p></div></div>
-              <div class="honor-item"><span>2020</span><div><h4>Distinguished Paper Award</h4><p>IEEE International Requirements Engineering Conference (RE)</p></div></div>
-              <div class="honor-item"><span>2022 / 2024 / 2025</span><div><h4 data-i18n="posterAward">Excellent Poster Award</h4><p data-i18n="posterSource">ISCAS Annual Academic Conference</p></div></div>
-              <div class="service-note"><span class="service-star" aria-hidden="true">✳</span><p><strong data-i18n="academicService">Academic service</strong><br><span data-i18n="reviewer">Reviewer for TSE, AAAI, ACL, and EMNLP.</span></p></div>
-            </div>
           </div>
         </div>
       </div>

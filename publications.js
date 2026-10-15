@@ -3,9 +3,10 @@ window.PUBLICATIONS = [
     "key": "wang2026survey",
     "title": "A Survey for LLM Agent Trajectory Analysis: From Failure Attribution to Enhancement",
     "authors": "Junjie Wang, Yawen Wang, Mengzhuo Chen, Xiaofei Xie, Chunyang Chen, Fangwen Mu, Zhe Liu, Qing Wang",
-    "venue": "Manuscript",
-    "shortVenue": "Manuscript",
-    "year": 2026
+    "venue": "IEEE Transactions on Software Engineering",
+    "shortVenue": "TSE",
+    "year": 2026,
+    "url": "https://doi.org/10.1109/TSE.2026.3717765"
   },
   {
     "key": "chen2026adversarial",
@@ -13,7 +14,8 @@ window.PUBLICATIONS = [
     "authors": "Jianming Chen, Yawen Wang*, Junjie Wang, Xiaofei Xie, Yuanzhe Hu, Qing Wang, Fanjiang Xu",
     "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
     "shortVenue": "AAAI",
-    "year": 2026
+    "year": 2026,
+    "url": "https://doi.org/10.1609/aaai.v40i35.40176"
   },
   {
     "key": "wang2026deft",
@@ -21,23 +23,8 @@ window.PUBLICATIONS = [
     "authors": "Yawen Wang, Yihan Dai, Jianming Chen, Junjie Wang, Qing Wang",
     "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
     "shortVenue": "ACL",
-    "year": 2026
-  },
-  {
-    "key": "chen2026failed",
-    "title": "From Failed Trajectories to Reliable LLM Agents: Diagnosing and Repairing Harness Flaws",
-    "authors": "Mengzhuo Chen, Junjie Wang, Zhe Liu, Yawen Wang, Qing Wang",
-    "venue": "arXiv preprint arXiv:2606.06324",
-    "shortVenue": "arXiv",
-    "year": 2026
-  },
-  {
-    "key": "wang2026flat",
-    "title": "From Flat Logs to Causal Graphs: Hierarchical Failure Attribution for LLM-based Multi-Agent Systems",
-    "authors": "Yawen Wang, Wenjie Wu, Junjie Wang, Qing Wang",
-    "venue": "arXiv preprint arXiv:2602.23701",
-    "shortVenue": "arXiv",
-    "year": 2026
+    "year": 2026,
+    "url": "https://aclanthology.org/2026.acl-long.1363/"
   },
   {
     "key": "chen2026orchjail",
@@ -45,7 +32,8 @@ window.PUBLICATIONS = [
     "authors": "Jianming Chen, Yawen Wang*, Junjie Wang, Zhe Liu, Qing Wang, Fanjiang Xu",
     "venue": "Forty-third International Conference on Machine Learning",
     "shortVenue": "ICML",
-    "year": 2026
+    "year": 2026,
+    "url": "https://proceedings.mlr.press/v306/chen26en.html"
   },
   {
     "key": "chen2026seeing",
@@ -53,7 +41,8 @@ window.PUBLICATIONS = [
     "authors": "Mengzhuo Chen, Junjie Wang, Fangwen Mu, Yawen Wang, Zhe Liu, Huanxiang Feng, Qing Wang",
     "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
     "shortVenue": "ACL",
-    "year": 2026
+    "year": 2026,
+    "url": "https://aclanthology.org/2026.acl-long.912/"
   },
   {
     "key": "chen2026did",
@@ -61,7 +50,8 @@ window.PUBLICATIONS = [
     "authors": "Jianming Chen, Yawen Wang*, Junjie Wang, Xiaofei Xie, Shoubin Li, Qing Wang, Fanjiang Xu",
     "venue": "Findings of the Association for Computational Linguistics: ACL 2026",
     "shortVenue": "ACL",
-    "year": 2026
+    "year": 2026,
+    "url": "https://aclanthology.org/2026.findings-acl.1402/"
   },
   {
     "key": "wang2025roadmap",
@@ -69,7 +59,8 @@ window.PUBLICATIONS = [
     "authors": "Qing Wang, Junjie Wang, Mingyang Li, Yawen Wang, Zhe Liu",
     "venue": "ACM Transactions on Software Engineering and Methodology",
     "shortVenue": "TOSEM",
-    "year": 2025
+    "year": 2025,
+    "url": "https://doi.org/10.1145/3709355"
   },
   {
     "key": "wang2025better",
@@ -77,7 +68,8 @@ window.PUBLICATIONS = [
     "authors": "Yawen Wang, Junjie Wang, Hongyu Zhang, Xuran Ming, Qing Wang",
     "venue": "Information and Software Technology",
     "shortVenue": "Information and Software Technology",
-    "year": 2025
+    "year": 2025,
+    "url": "https://doi.org/10.1016/j.infsof.2024.107597"
   },
   {
     "key": "chen2025demo2test",
@@ -85,55 +77,8 @@ window.PUBLICATIONS = [
     "authors": "Jianming Chen, Yawen Wang*, Junjie Wang, Xiaofei Xie, Dandan Wang, Qing Wang, Fanjiang Xu",
     "venue": "ACM Transactions on Software Engineering and Methodology",
     "shortVenue": "TOSEM",
-    "year": 2025
-  },
-  {
-    "key": "ma2025diagnosing",
-    "title": "Diagnosing Failure Root Causes in Platform-Orchestrated Agentic Systems: Dataset, Taxonomy, and Benchmark",
-    "authors": "Xuyan Ma, Xiaofei Xie, Yawen Wang*, Junjie Wang, Boyu Wu, Mingyang Li, Qing Wang",
-    "venue": "arXiv preprint arXiv:2509.23735",
-    "shortVenue": "arXiv",
-    "year": 2025
-  },
-  {
-    "key": "ma2025robust",
-    "title": "Robust Multi-agent Communication Based on Decentralization-Oriented Adversarial Training",
-    "authors": "Xuyan Ma, Yawen Wang*, Junjie Wang, Xiaofei Xie, Boyu Wu, Shoubin Li, Fanjiang Xu, Qing Wang",
-    "venue": "arXiv preprint arXiv:2504.21278",
-    "shortVenue": "arXiv",
-    "year": 2025
-  },
-  {
-    "key": "liu2025seeing",
-    "title": "Seeing is believing: Vision-driven non-crash functional bug detection for mobile apps",
-    "authors": "Zhe Liu, Cheng Li, Chunyang Chen, Junjie Wang, Mengzhuo Chen, Boyu Wu, Yawen Wang, Jun Hu, Qing Wang",
-    "venue": "IEEE Transactions on Software Engineering",
-    "shortVenue": "TSE",
-    "year": 2025
-  },
-  {
-    "key": "chen2025understanding",
-    "title": "Understanding individual agent importance in multi-agent system via counterfactual reasoning",
-    "authors": "Jianming Chen, Yawen Wang*, Junjie Wang, Xiaofei Xie, Jun Hu, Qing Wang, Fanjiang Xu",
-    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
-    "shortVenue": "AAAI",
-    "year": 2025
-  },
-  {
-    "key": "吴泊逾2025干扰惰性序列的连续决策模型模糊测试",
-    "title": "干扰惰性序列的连续决策模型模糊测试",
-    "authors": "吴泊逾, 王凯锐, 王亚文*, 王俊杰",
-    "venue": "软件学报",
-    "shortVenue": "软件学报",
-    "year": 2025
-  },
-  {
-    "key": "huang2024crashtranslator",
-    "title": "Crashtranslator: Automatically reproducing mobile application crashes directly from stack trace",
-    "authors": "Yuchao Huang, Junjie Wang, Zhe Liu, Yawen Wang, Song Wang, Chunyang Chen, Yuanzhe Hu, Qing Wang",
-    "venue": "Proceedings of the 46th ieee/acm international conference on software engineering",
-    "shortVenue": "ICSE",
-    "year": 2024
+    "year": 2025,
+    "url": "https://doi.org/10.1145/3696001"
   },
   {
     "key": "ma2024diversity",
@@ -141,7 +86,44 @@ window.PUBLICATIONS = [
     "authors": "Xuyan Ma, Yawen Wang*, Junjie Wang, Xiaofei Xie, Boyu Wu, Yiguang Yan, Shoubin Li, Fanjiang Xu, Qing Wang",
     "venue": "IEEE Transactions on Software Engineering",
     "shortVenue": "TSE",
-    "year": 2024
+    "year": 2025,
+    "url": "https://doi.org/10.1109/TSE.2024.3491193"
+  },
+  {
+    "key": "liu2025seeing",
+    "title": "Seeing is believing: Vision-driven non-crash functional bug detection for mobile apps",
+    "authors": "Zhe Liu, Cheng Li, Chunyang Chen, Junjie Wang, Mengzhuo Chen, Boyu Wu, Yawen Wang, Jun Hu, Qing Wang",
+    "venue": "IEEE Transactions on Software Engineering",
+    "shortVenue": "TSE",
+    "year": 2025,
+    "url": "https://doi.org/10.1109/TSE.2025.3614469"
+  },
+  {
+    "key": "chen2025understanding",
+    "title": "Understanding individual agent importance in multi-agent system via counterfactual reasoning",
+    "authors": "Jianming Chen, Yawen Wang*, Junjie Wang, Xiaofei Xie, Jun Hu, Qing Wang, Fanjiang Xu",
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+    "shortVenue": "AAAI",
+    "year": 2025,
+    "url": "https://doi.org/10.1609/aaai.v39i15.33733"
+  },
+  {
+    "key": "吴泊逾2025干扰惰性序列的连续决策模型模糊测试",
+    "title": "干扰惰性序列的连续决策模型模糊测试",
+    "authors": "吴泊逾, 王凯锐, 王亚文*, 王俊杰",
+    "venue": "软件学报",
+    "shortVenue": "软件学报",
+    "year": 2025,
+    "url": "https://www.jos.org.cn/jos/article/abstract/7320?st=article_issue"
+  },
+  {
+    "key": "huang2024crashtranslator",
+    "title": "Crashtranslator: Automatically reproducing mobile application crashes directly from stack trace",
+    "authors": "Yuchao Huang, Junjie Wang, Zhe Liu, Yawen Wang, Song Wang, Chunyang Chen, Yuanzhe Hu, Qing Wang",
+    "venue": "Proceedings of the 46th ieee/acm international conference on software engineering",
+    "shortVenue": "ICSE",
+    "year": 2024,
+    "url": "https://doi.org/10.1145/3597503.3623298"
   },
   {
     "key": "wang2024agents",
@@ -149,7 +131,8 @@ window.PUBLICATIONS = [
     "authors": "Kairui Wang, Yawen Wang*, Xi Wu, Shoubin Li, Qing Wang",
     "venue": "2024 IEEE 24th International Conference on Software Quality, Reliability, and Security Companion (QRS-C)",
     "shortVenue": "2024 IEEE 24th International Conference on Software Quality, Reliability, and Security Companion (QRS-C)",
-    "year": 2024
+    "year": 2024,
+    "url": "https://doi.org/10.1109/QRS-C63300.2024.00087"
   },
   {
     "key": "ma2024enhancing",
@@ -157,7 +140,8 @@ window.PUBLICATIONS = [
     "authors": "Xuyan Ma, Yawen Wang*, Junjie Wang, Xiaofei Xie, Boyu Wu, Shoubin Li, Fanjiang Xu, Qing Wang",
     "venue": "Proceedings of the 33rd ACM SIGSOFT international symposium on software testing and analysis",
     "shortVenue": "ISSTA",
-    "year": 2024
+    "year": 2024,
+    "url": "https://doi.org/10.1145/3650212.3680376"
   },
   {
     "key": "wang2023fuzzing",
@@ -165,7 +149,8 @@ window.PUBLICATIONS = [
     "authors": "Kairui Wang, Yawen Wang*, Junjie Wang, Qing Wang",
     "venue": "2023 IEEE 34th International Symposium on Software Reliability Engineering (ISSRE)",
     "shortVenue": "2023 IEEE 34th International Symposium on Software Reliability Engineering (ISSRE)",
-    "year": 2023
+    "year": 2023,
+    "url": "https://doi.org/10.1109/ISSRE59848.2023.00041"
   },
   {
     "key": "wang2023pros",
@@ -173,39 +158,8 @@ window.PUBLICATIONS = [
     "authors": "Yawen Wang, Junjie Wang, Hongyu Zhang, Kairui Wang, Qing Wang",
     "venue": "2023 ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM)",
     "shortVenue": "2023 ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM)",
-    "year": 2023
-  },
-  {
-    "key": "li2022tale",
-    "title": "A tale of two tasks: automated issue priority prediction with deep multi-task learning",
-    "authors": "Yingling Li, Xing Che, Yuekai Huang, Junjie Wang, Song Wang, Yawen Wang, Qing Wang",
-    "venue": "Proceedings of the 16th ACM/IEEE international symposium on empirical software engineering and measurement",
-    "shortVenue": "Proceedings of the 16th ACM/IEEE international symposium on empirical software engineering and measurement",
-    "year": 2022
-  },
-  {
-    "key": "li2022automated",
-    "title": "Automated data function extraction from textual requirements by leveraging semi-supervised CRF and language model",
-    "authors": "Mingyang Li, Lin Shi, Yawen Wang, Junjie Wang, Qing Wang, Jun Hu, Xinhua Peng, Weimin Liao, Guizhen Pi",
-    "venue": "Information and Software Technology",
-    "shortVenue": "Information and Software Technology",
-    "year": 2022
-  },
-  {
-    "key": "wang2022detecting",
-    "title": "Detecting coreferent entities in natural language requirements",
-    "authors": "Yawen Wang, Lin Shi, Mingyang Li, Qing Wang, Yun Yang",
-    "venue": "Requirements Engineering",
-    "shortVenue": "Requirements Engineering",
-    "year": 2022
-  },
-  {
-    "key": "wang2022your",
-    "title": "Where is your app frustrating users?",
-    "authors": "Yawen Wang, Junjie Wang, Hongyu Zhang, Xuran Ming, Lin Shi, Qing Wang",
-    "venue": "Proceedings of the 44th international conference on software engineering",
-    "shortVenue": "ICSE",
-    "year": 2022
+    "year": 2023,
+    "url": "https://doi.org/10.1109/ESEM56168.2023.10304865"
   },
   {
     "key": "王亚文2022一种语义感知的细粒度",
@@ -213,7 +167,44 @@ window.PUBLICATIONS = [
     "authors": "王亚文, 王俊杰, 石琳, 王青",
     "venue": "软件学报",
     "shortVenue": "软件学报",
-    "year": 2022
+    "year": 2023,
+    "url": "https://www.jos.org.cn/1000-9825/6697.htm"
+  },
+  {
+    "key": "li2022tale",
+    "title": "A tale of two tasks: automated issue priority prediction with deep multi-task learning",
+    "authors": "Yingling Li, Xing Che, Yuekai Huang, Junjie Wang, Song Wang, Yawen Wang, Qing Wang",
+    "venue": "Proceedings of the 16th ACM/IEEE international symposium on empirical software engineering and measurement",
+    "shortVenue": "Proceedings of the 16th ACM/IEEE international symposium on empirical software engineering and measurement",
+    "year": 2022,
+    "url": "https://doi.org/10.1145/3544902.3546257"
+  },
+  {
+    "key": "li2022automated",
+    "title": "Automated data function extraction from textual requirements by leveraging semi-supervised CRF and language model",
+    "authors": "Mingyang Li, Lin Shi, Yawen Wang, Junjie Wang, Qing Wang, Jun Hu, Xinhua Peng, Weimin Liao, Guizhen Pi",
+    "venue": "Information and Software Technology",
+    "shortVenue": "Information and Software Technology",
+    "year": 2022,
+    "url": "https://doi.org/10.1016/j.infsof.2021.106770"
+  },
+  {
+    "key": "wang2022detecting",
+    "title": "Detecting coreferent entities in natural language requirements",
+    "authors": "Yawen Wang, Lin Shi, Mingyang Li, Qing Wang, Yun Yang",
+    "venue": "Requirements Engineering",
+    "shortVenue": "Requirements Engineering",
+    "year": 2022,
+    "url": "https://doi.org/10.1007/s00766-022-00374-8"
+  },
+  {
+    "key": "wang2022your",
+    "title": "Where is your app frustrating users?",
+    "authors": "Yawen Wang, Junjie Wang, Hongyu Zhang, Xuran Ming, Lin Shi, Qing Wang",
+    "venue": "Proceedings of the 44th international conference on software engineering",
+    "shortVenue": "ICSE",
+    "year": 2022,
+    "url": "https://doi.org/10.1145/3510003.3510189"
   },
   {
     "key": "wang2020deep",
@@ -221,7 +212,8 @@ window.PUBLICATIONS = [
     "authors": "Yawen Wang, Lin Shi, Mingyang Li, Qing Wang, Yun Yang",
     "venue": "2020 IEEE 28th International Requirements Engineering Conference (RE)",
     "shortVenue": "2020 IEEE 28th International Requirements Engineering Conference (RE)",
-    "year": 2020
+    "year": 2020,
+    "url": "https://doi.org/10.1109/RE48521.2020.00029"
   },
   {
     "key": "shi2020detection",
@@ -229,7 +221,8 @@ window.PUBLICATIONS = [
     "authors": "Lin Shi, Mingzhe Xing, Mingyang Li, Yawen Wang, Shoubin Li, Qing Wang",
     "venue": "Proceedings of the ACM/IEEE 42nd International Conference on Software Engineering",
     "shortVenue": "ICSE",
-    "year": 2020
+    "year": 2020,
+    "url": "https://doi.org/10.1145/3377811.3380356"
   },
   {
     "key": "wang2020learning",
@@ -237,7 +230,8 @@ window.PUBLICATIONS = [
     "authors": "Yawen Wang, Qing Wang",
     "venue": "2019 6th International Conference on Dependable Systems and Their Applications (DSA)",
     "shortVenue": "2019 6th International Conference on Dependable Systems and Their Applications (DSA)",
-    "year": 2020
+    "year": 2020,
+    "url": "https://doi.org/10.1109/DSA.2019.00014"
   },
   {
     "key": "shi2020learning",
@@ -245,6 +239,7 @@ window.PUBLICATIONS = [
     "authors": "Lin Shi, Mingyang Li, Mingzhe Xing, Yawen Wang, Qing Wang, Xinhua Peng, Weimin Liao, Guizhen Pi, Haiqing Wang",
     "venue": "Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering",
     "shortVenue": "FSE",
-    "year": 2020
+    "year": 2020,
+    "url": "https://doi.org/10.1145/3368089.3417053"
   }
 ];
