@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Refresh the site's publication data from the CV's publications.bib file."""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_BIB = Path("/root/autodl-tmp/My-Latex-Space/CV_yawen/publications.bib")
+SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_BIB
+TARGET = ROOT / "publications.js"
+
+SHORT_VENUES = {
+    "International Conference on Machine Learning": "ICML",
+    "Association for Computational Linguistics": "ACL",
+    "AAAI Conference on Artificial Intelligence": "AAAI",
+    "IEEE Transactions on Software Engineering": "TSE",
+    "ACM Transactions on Software Engineering and Methodology": "TOSEM",
+    "international symposium on software testing and analysis": "ISSTA",
+    "international conference on software engineering": "ICSE",
+    "European Software Engineering Conference": "FSE",
+    "arXiv": "arXiv",
+}
+
+def clean(value):
+    return re.sub(r"\s+", " ", value.strip().strip("{}")).replace("{", "").replace("}", "")
+
+def parse(text):
+    records = []
+    for match in re.finditer(r"^@\w+\s*\{([^,]+),", text, re.M):
+        start = match.end()
+        depth = 1
+        pos = start
+        while pos < len(text) and depth:
+            if text[pos] == "{":
+                depth += 1
+            elif text[pos] == "}":
+                depth -= 1
+            pos += 1
+        block = text[start:pos - 1]
+        fields = {}
+        for field in re.finditer(r"^\s*(\w+)\s*=\s*\{", block, re.M):
+            i = field.end()
+            field_depth = 1
+            value_start = i
+            while i < len(block) and field_depth:
+                if block[i] == "{":
+                    field_depth += 1
+                elif block[i] == "}":
+                    field_depth -= 1
+                i += 1
+            fields[field.group(1).lower()] = clean(block[value_start:i - 1])
+        venue = fields.get("booktitle") or fields.get("journal") or "Manuscript"
+        short = next((abbr for name, abbr in SHORT_VENUES.items() if name.lower() in venue.lower()), venue)
+        authors = []
+        for author in fields.get("author", "").split(" and "):
+            author = clean(author)
+            if "," in author:
+                surname, given = author.split(",", 1)
+                author = given.strip() + " " + surname.strip()
+            authors.append(author)
+        records.append({
+            "key": match.group(1).strip(),
+            "title": fields.get("title", ""),
+            "authors": ", ".join(authors),
+            "venue": venue,
+            "shortVenue": short,
+            "year": int(fields.get("year", "0")),
+        })
+    return sorted(records, key=lambda pub: (-pub["year"], pub["title"].casefold()))
+
+records = parse(SOURCE.read_text(encoding="utf-8"))
+TARGET.write_text("window.PUBLICATIONS = " + json.dumps(records, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+print(f"Wrote {len(records)} publications to {TARGET}")
