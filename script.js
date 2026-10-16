@@ -11,10 +11,10 @@ const translations = {
     recruitmentEmail: "Email me", recruitmentPapers: "Browse publications",
     publicationsLabel: "PUBLICATIONS", publicationsTitle: "Publications",
     publicationsLead: "Peer-reviewed journal and conference papers, grouped by year. * marks co-first or corresponding authorship.",
-    atlasTitle: "RESEARCH ATLAS", atlasSubtitle: "Explore the work by year, research direction, and publication type.",
+    atlasTitle: "PUBLICATION OVERVIEW", atlasSubtitle: "A quick view of the work over time. Select a year or research direction to explore.",
     atlasFilter: "SHOW", atlasAll: "All papers", atlasTypeLabel: "Publication type", topicOther: "Other research",
-    atlasHint: "Select a year or direction to filter. Select a paper to find it below.", atlasReset: "Reset filters",
-    atlasPreview: "PAPER PREVIEW", atlasPreviewDefault: "Explore the map to discover a paper.", atlasAxes: "DIRECTION / YEAR", atlasScrollLabel: "Research atlas; scroll horizontally if needed",
+    atlasTopicLabel: "Research direction", atlasAllTopics: "All directions", atlasChartLabel: "Publications by year",
+    atlasShowYears: "Show all years", atlasHideYears: "Show recent years", atlasReset: "Reset filters",
     topicAgentTesting: "Agent testing", topicAgentExplainability: "Agent explainability",
     topicSoftwareQuality: "Software quality", topicRequirementsFeedback: "Requirements & feedback",
     searchLabel: "Search publications", searchPlaceholder: "Search title, author, venue…",
@@ -35,10 +35,10 @@ const translations = {
     recruitmentEmail: "邮件联系", recruitmentPapers: "浏览论文",
     publicationsLabel: "论文发表", publicationsTitle: "论文发表",
     publicationsLead: "按年份排列的同行评审期刊与会议论文。* 表示共同一作或通讯作者。",
-    atlasTitle: "研究图谱", atlasSubtitle: "按年份、研究方向和论文类型探索研究成果。",
+    atlasTitle: "论文概览", atlasSubtitle: "按年份浏览研究成果；点击年份或研究方向筛选论文。",
     atlasFilter: "筛选", atlasAll: "全部论文", atlasTypeLabel: "论文类型", topicOther: "其他研究",
-    atlasHint: "点击年份或方向筛选；点击论文点位可定位到下方条目。", atlasReset: "重置筛选",
-    atlasPreview: "论文预览", atlasPreviewDefault: "探索图谱，发现一篇论文。", atlasAxes: "方向 / 年份", atlasScrollLabel: "研究图谱；需要时可横向滚动",
+    atlasTopicLabel: "研究方向", atlasAllTopics: "全部方向", atlasChartLabel: "按年份统计的论文",
+    atlasShowYears: "展开全部年份", atlasHideYears: "仅看最近年份", atlasReset: "重置筛选",
     topicAgentTesting: "智能体测试", topicAgentExplainability: "智能体可解释性",
     topicSoftwareQuality: "软件质量", topicRequirementsFeedback: "需求与用户反馈",
     searchLabel: "搜索论文", searchPlaceholder: "搜索标题、作者或发表场所…",
@@ -54,7 +54,7 @@ let language = localStorage.getItem("yawen-language") === "zh" ? "zh" : "en";
 let selectedYear = null;
 let selectedType = "all";
 let selectedTopic = null;
-let previewPaperKey = null;
+let showAllYears = false;
 const topicLabels = {
   agent_testing: "topicAgentTesting",
   agent_explainability: "topicAgentExplainability",
@@ -94,48 +94,50 @@ function paperTypeIcon(type) {
     : '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h10M7 12h7"/></svg>';
 }
 
-function setAtlasPreview(pub) {
-  const detail = document.getElementById("atlas-detail");
-  if (!pub) {
-    detail.innerHTML = `<span class="atlas-detail-kicker">${translations[language].atlasPreview}</span><strong>${translations[language].atlasPreviewDefault}</strong>`;
-    return;
-  }
-  previewPaperKey = pub.key;
-  detail.innerHTML = `<span class="atlas-detail-kicker">${escapeHTML(pub.year)} · ${escapeHTML(topicName(pub.topic))}</span>
-    <strong>${escapeHTML(pub.title)}</strong>
-    <span class="atlas-detail-meta">${escapeHTML(pub.shortVenue)}</span>`;
+function paperMatchesQuery(pub, query) {
+  return !query || [pub.title, pub.authors, pub.venue, pub.year, pub.type]
+    .join(" ").toLocaleLowerCase().includes(query);
 }
 
-function highlightAtlas(pub) {
-  const grid = document.getElementById("atlas-grid");
-  grid.querySelectorAll(".is-linked, .is-current").forEach(node => node.classList.remove("is-linked", "is-current"));
-  if (!pub) return;
-  grid.querySelectorAll(`.atlas-cell[data-year="${pub.year}"], .atlas-year[data-year="${pub.year}"], .atlas-topic[data-topic="${pub.topic}"]`)
-    .forEach(node => node.classList.add("is-linked"));
-  grid.querySelector(`.atlas-cell[data-year="${pub.year}"][data-topic="${pub.topic}"]`)?.classList.add("is-current");
-}
-
-function renderPublicationAtlas(matches) {
+function renderPublicationOverview(query) {
   const years = [...new Set(pubs.map(pub => Number(pub.year)))].sort((a, b) => b - a);
   const topics = Object.keys(topicLabels).filter(topic => pubs.some(pub => pub.topic === topic));
-  const visibleKeys = new Set(matches.map(pub => pub.key));
-  const grid = document.getElementById("atlas-grid");
-  grid.style.setProperty("--year-count", years.length);
-  grid.innerHTML = `<div class="atlas-row atlas-axis"><span class="atlas-axis-label">${translations[language].atlasAxes}</span>
-    ${years.map(year => `<button type="button" data-year="${year}" aria-pressed="${selectedYear === year}" class="atlas-year${selectedYear === year ? " active" : ""}"><strong>${year}</strong><small>${pubs.filter(pub => Number(pub.year) === year).length}</small></button>`).join("")}</div>
-    ${topics.map(topic => `<div class="atlas-row atlas-lane"><button type="button" data-topic="${topic}" aria-pressed="${selectedTopic === topic}" class="atlas-topic${selectedTopic === topic ? " active" : ""}"><span>${escapeHTML(topicName(topic))}</span><small>${pubs.filter(pub => pub.topic === topic).length}</small></button>
-      ${years.map(year => `<div class="atlas-cell" data-year="${year}" data-topic="${topic}">${pubs.filter(pub => pub.topic === topic && Number(pub.year) === year).map((pub, index) => {
-        const dimmed = visibleKeys.has(pub.key) ? "" : " dimmed";
-        const label = `${pub.title}, ${pub.year}, ${topicName(pub.topic)}, ${translations[language][pub.type]}`;
-        return `<button type="button" data-paper="${escapeHTML(pub.key)}" class="atlas-node ${pub.type}${dimmed}" style="--delay:${index * 45}ms" aria-label="${escapeHTML(label)}" title="${escapeHTML(pub.title)}">${paperTypeIcon(pub.type)}</button>`;
-      }).join("")}</div>`).join("")}</div>`).join("")}`;
+  const typeAndSearch = pubs.filter(pub => (selectedType === "all" || pub.type === selectedType)
+    && paperMatchesQuery(pub, query));
+  const chartPapers = typeAndSearch.filter(pub => selectedTopic === null || pub.topic === selectedTopic);
+  const counts = new Map(years.map(year => {
+    const papers = chartPapers.filter(pub => Number(pub.year) === year);
+    return [year, {
+      total: papers.length,
+      conference: papers.filter(pub => pub.type === "conference").length,
+      journal: papers.filter(pub => pub.type === "journal").length
+    }];
+  }));
+  const maxCount = Math.max(1, ...[...counts.values()].map(count => count.total));
+  const visibleYears = showAllYears ? years : years.slice(0, 7);
+  document.getElementById("atlas-chart").innerHTML = visibleYears.map(year => {
+    const count = counts.get(year);
+    const label = `${year}, ${count.total} ${translations[language].yearCount}, ${count.conference} ${translations[language].conference}, ${count.journal} ${translations[language].journal}`;
+    return `<button type="button" class="atlas-year${selectedYear === year ? " active" : ""}" data-year="${year}" aria-pressed="${selectedYear === year}" aria-label="${escapeHTML(label)}" ${count.total === 0 && selectedYear !== year ? "disabled" : ""}>
+      <span class="atlas-year-label">${year}</span>
+      <span class="atlas-bar-track" aria-hidden="true"><span class="atlas-bar" style="width:${count.total / maxCount * 100}%">${count.conference ? `<span class="atlas-bar-segment conference" style="flex:${count.conference}"></span>` : ""}${count.journal ? `<span class="atlas-bar-segment journal" style="flex:${count.journal}"></span>` : ""}</span></span>
+      <span class="atlas-year-count">${count.total}</span>
+    </button>`;
+  }).join("");
+  document.getElementById("atlas-topics").innerHTML = `<button type="button" data-topic="all" class="${selectedTopic === null ? "active" : ""}" aria-pressed="${selectedTopic === null}">${translations[language].atlasAllTopics}</button>`
+    + topics.map(topic => {
+      const count = typeAndSearch.filter(pub => pub.topic === topic).length;
+      return `<button type="button" data-topic="${topic}" class="${selectedTopic === topic ? "active" : ""}" aria-pressed="${selectedTopic === topic}" ${count === 0 && selectedTopic !== topic ? "disabled" : ""}>${escapeHTML(topicName(topic))}<span>${count}</span></button>`;
+    }).join("");
+  const toggle = document.getElementById("atlas-years-toggle");
+  toggle.hidden = years.length <= 7;
+  toggle.textContent = showAllYears ? translations[language].atlasHideYears : translations[language].atlasShowYears;
+  toggle.setAttribute("aria-expanded", String(showAllYears));
   document.querySelectorAll(".atlas-controls button[data-type]").forEach(button => {
     const active = button.dataset.type === selectedType;
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
   });
-  setAtlasPreview(pubs.find(pub => pub.key === previewPaperKey));
-  highlightAtlas(pubs.find(pub => pub.key === previewPaperKey));
 }
 
 function renderPublications() {
@@ -143,8 +145,7 @@ function renderPublications() {
   const matches = pubs.filter(pub => (selectedYear === null || Number(pub.year) === selectedYear)
     && (selectedType === "all" || pub.type === selectedType)
     && (selectedTopic === null || pub.topic === selectedTopic)
-    && (!query || [pub.title, pub.authors, pub.venue, pub.year, pub.type]
-      .join(" ").toLocaleLowerCase().includes(query)));
+    && paperMatchesQuery(pub, query));
   const byYear = new Map();
   matches.forEach(pub => {
     if (!byYear.has(pub.year)) byYear.set(pub.year, []);
@@ -172,7 +173,7 @@ function renderPublications() {
   document.getElementById("pub-count").textContent = (selectedYear !== null || selectedType !== "all" || selectedTopic !== null || query)
     ? `${matches.length} / ${pubs.length} ${translations[language].pubCount}`
     : `${pubs.length} ${translations[language].pubCount}`;
-  renderPublicationAtlas(matches);
+  renderPublicationOverview(query);
 }
 
 function setLanguage(next) {
@@ -192,7 +193,8 @@ function setLanguage(next) {
   switcher.textContent = next === "zh" ? "EN" : "中文";
   switcher.setAttribute("aria-label", next === "zh" ? "Switch to English" : "切换到中文");
   document.getElementById("publication-search").placeholder = translations[next].searchPlaceholder;
-  document.getElementById("atlas-scroll").setAttribute("aria-label", translations[next].atlasScrollLabel);
+  document.getElementById("atlas-chart").setAttribute("aria-label", translations[next].atlasChartLabel);
+  document.getElementById("atlas-topics").setAttribute("aria-label", translations[next].atlasTopicLabel);
   document.querySelector(".atlas-controls").setAttribute("aria-label", translations[next].atlasTypeLabel);
   document.querySelectorAll("[data-type-name]").forEach(node => {
     node.setAttribute("aria-label", translations[next][node.dataset.typeName]);
@@ -204,51 +206,30 @@ function setLanguage(next) {
 document.getElementById("year").textContent = new Date().getFullYear();
 document.getElementById("language-switch").addEventListener("click", () => setLanguage(language === "en" ? "zh" : "en"));
 document.getElementById("publication-search").addEventListener("input", renderPublications);
-document.getElementById("atlas-grid").addEventListener("click", event => {
-  const paperButton = event.target.closest("button[data-paper]");
-  if (paperButton) {
-    const key = paperButton.dataset.paper;
-    previewPaperKey = key;
-    selectedYear = null;
-    selectedType = "all";
-    selectedTopic = null;
-    document.getElementById("publication-search").value = "";
-    renderPublications();
-    const row = document.getElementById(`paper-${key}`);
-    row?.scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"});
-    row?.classList.add("spotlight");
-    if (row) setTimeout(() => row.classList.remove("spotlight"), 2400);
-    return;
-  }
+document.getElementById("atlas-chart").addEventListener("click", event => {
   const yearButton = event.target.closest("button[data-year]");
   if (yearButton) {
     const year = Number(yearButton.dataset.year);
     selectedYear = selectedYear === year ? null : year;
     renderPublications();
     document.querySelector(`.atlas-year[data-year="${year}"]`)?.focus({preventScroll: true});
-    return;
   }
+});
+document.getElementById("atlas-topics").addEventListener("click", event => {
   const topicButton = event.target.closest("button[data-topic]");
   if (topicButton) {
     const topic = topicButton.dataset.topic;
-    selectedTopic = selectedTopic === topic ? null : topic;
+    selectedTopic = topic === "all" || selectedTopic === topic ? null : topic;
     renderPublications();
-    document.querySelector(`.atlas-topic[data-topic="${topic}"]`)?.focus({preventScroll: true});
+    document.querySelector(`#atlas-topics button[data-topic="${selectedTopic || "all"}"]`)?.focus({preventScroll: true});
   }
 });
-for (const eventName of ["mouseover", "focusin"]) {
-  document.getElementById("atlas-grid").addEventListener(eventName, event => {
-    const button = event.target.closest("button[data-paper]");
-    if (button) {
-      const pub = pubs.find(pub => pub.key === button.dataset.paper);
-      setAtlasPreview(pub);
-      highlightAtlas(pub);
-    }
-  });
-}
-document.getElementById("atlas-grid").addEventListener("mouseleave", () => highlightAtlas(null));
-document.getElementById("atlas-grid").addEventListener("focusout", event => {
-  if (!event.currentTarget.contains(event.relatedTarget)) highlightAtlas(null);
+document.getElementById("atlas-years-toggle").addEventListener("click", () => {
+  showAllYears = !showAllYears;
+  const recentYears = [...new Set(pubs.map(pub => Number(pub.year)))].sort((a, b) => b - a).slice(0, 7);
+  if (!showAllYears && selectedYear !== null && !recentYears.includes(selectedYear)) selectedYear = null;
+  renderPublications();
+  document.getElementById("atlas-years-toggle").focus({preventScroll: true});
 });
 document.querySelector(".atlas-controls").addEventListener("click", event => {
   const button = event.target.closest("button[data-type]");

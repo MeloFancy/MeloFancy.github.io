@@ -57,11 +57,11 @@
         <div class="section-heading"><span class="section-number">02 /</span><span class="tiny-label" data-i18n="publicationsLabel">PUBLICATIONS</span></div>
         <div class="publications-heading"><div><h2 id="publications-title" data-i18n="publicationsTitle">Publications</h2><p data-i18n="publicationsLead">Peer-reviewed journal and conference papers, grouped by year. * marks co-first or corresponding authorship.</p></div><span class="pub-count" id="pub-count"></span></div>
         <div class="publication-atlas" aria-labelledby="atlas-title">
-          <div class="atlas-top"><div><span id="atlas-title" class="tiny-label" data-i18n="atlasTitle">RESEARCH ATLAS</span><p data-i18n="atlasSubtitle">Explore the work by year, research direction, and publication type.</p></div></div>
+          <div class="atlas-top"><div><span id="atlas-title" class="tiny-label" data-i18n="atlasTitle">PUBLICATION OVERVIEW</span><p data-i18n="atlasSubtitle">A quick view of the work over time. Select a year or research direction to explore.</p></div></div>
           <div class="atlas-controls" role="group" aria-label="Publication type"><span data-i18n="atlasFilter">FILTER</span><button type="button" data-type="all" data-i18n="atlasAll">All papers</button><button type="button" data-type="conference" data-type-name="conference" aria-label="Conference" title="Conference"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h10M7 12h7"/></svg></button><button type="button" data-type="journal" data-type-name="journal" aria-label="Journal" title="Journal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6c-2.6-1.7-5.4-2-9-1v14c3.6-1 6.4-.7 9 1 2.6-1.7 5.4-2 9-1V5c-3.6-1-6.4-.7-9 1ZM12 6v14"/></svg></button></div>
-          <div class="atlas-scroll" id="atlas-scroll" tabindex="0" aria-label="Research atlas; scroll horizontally if needed"><div class="atlas-grid" id="atlas-grid"></div></div>
-          <div class="atlas-detail" id="atlas-detail" aria-live="polite"></div>
-          <div class="atlas-footer"><span data-i18n="atlasHint">Select a year or direction to filter. Select a paper to find it below.</span><button id="atlas-reset" type="button" data-i18n="atlasReset">Reset filters</button></div>
+          <div class="atlas-topics" id="atlas-topics" role="group" aria-label="Research direction"></div>
+          <div class="atlas-chart" id="atlas-chart" aria-label="Publications by year"></div>
+          <div class="atlas-footer"><button id="atlas-years-toggle" type="button" hidden></button><button id="atlas-reset" type="button" data-i18n="atlasReset">Reset filters</button></div>
         </div>
         <label class="search-wrap"><span class="sr-only" data-i18n="searchLabel">Search publications</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="publication-search" type="search" autocomplete="off" placeholder="Search title, author, venue…"></label>
         <div id="publication-list" class="publication-list" aria-live="polite"></div>
