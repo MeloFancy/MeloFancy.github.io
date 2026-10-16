@@ -9,7 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BIB = Path("/root/autodl-tmp/My-Latex-Space/CV_yawen/publications.bib")
 SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_BIB
 TARGET = ROOT / "publications.js"
+JSON_TARGET = ROOT / "publications.json"
 LINKS = json.loads((Path(__file__).resolve().parent / "publication_links.json").read_text(encoding="utf-8"))
+TOPICS = json.loads((Path(__file__).resolve().parent / "publication_topics.json").read_text(encoding="utf-8"))
 
 SHORT_VENUES = {
     "International Conference on Machine Learning": "ICML",
@@ -23,12 +25,24 @@ SHORT_VENUES = {
     "arXiv": "arXiv",
 }
 
+AWARDS = {
+    "wang2020deep": {
+        "venue": "IEEE RE 2020",
+        "nameEn": "Distinguished Paper Award",
+        "nameZh": "杰出论文奖",
+    },
+}
+
+PRESENTATIONS = {
+    "wang2026deft": {"venue": "ACL 2026", "format": "oral"},
+}
+
 def clean(value):
     return re.sub(r"\s+", " ", value.strip().strip("{}")).replace("{", "").replace("}", "")
 
 def parse(text):
     records = []
-    for match in re.finditer(r"^@\w+\s*\{([^,]+),", text, re.M):
+    for match in re.finditer(r"^@(\w+)\s*\{([^,]+),", text, re.M):
         start = match.end()
         depth = 1
         pos = start
@@ -51,7 +65,7 @@ def parse(text):
                     field_depth -= 1
                 i += 1
             fields[field.group(1).lower()] = clean(block[value_start:i - 1])
-        link = LINKS.get(match.group(1).strip())
+        link = LINKS.get(match.group(2).strip())
         venue = (link or {}).get("venue") or fields.get("booktitle") or fields.get("journal") or "Manuscript"
         short = next((abbr for name, abbr in SHORT_VENUES.items() if name.lower() in venue.lower()), venue)
         authors = []
@@ -64,18 +78,33 @@ def parse(text):
         if short == "arXiv" or venue == "Manuscript":
             continue
         if not link:
-            raise ValueError(f"No verified publication page for {match.group(1).strip()}")
-        records.append({
-            "key": match.group(1).strip(),
+            if fields.get("doi"):
+                link = {"url": "https://doi.org/" + fields["doi"]}
+            elif fields.get("url", "").startswith(("https://", "http://")):
+                link = {"url": fields["url"]}
+            else:
+                raise ValueError(f"No publication page for {match.group(2).strip()}; add a DOI, URL, or link override")
+        key = match.group(2).strip()
+        record = {
+            "key": key,
             "title": fields.get("title", ""),
             "authors": ", ".join(authors),
             "venue": venue,
             "shortVenue": short,
             "year": link.get("year", int(fields.get("year", "0"))),
+            "type": "journal" if match.group(1).lower() == "article" else "conference",
+            "topic": TOPICS.get(key, "other"),
             "url": link["url"],
-        })
+        }
+        if key in AWARDS:
+            record["award"] = AWARDS[key]
+        if key in PRESENTATIONS:
+            record["presentation"] = PRESENTATIONS[key]
+        records.append(record)
     return sorted(records, key=lambda pub: (-pub["year"], pub["title"].casefold()))
 
 records = parse(SOURCE.read_text(encoding="utf-8"))
-TARGET.write_text("window.PUBLICATIONS = " + json.dumps(records, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+payload = json.dumps(records, ensure_ascii=False, indent=2)
+TARGET.write_text("window.PUBLICATIONS = " + payload + ";\n", encoding="utf-8")
+JSON_TARGET.write_text(payload + "\n", encoding="utf-8")
 print(f"Wrote {len(records)} publications to {TARGET}")

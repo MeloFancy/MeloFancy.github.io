@@ -1,0 +1,20 @@
+{
+  "displayOnPage": false,
+  "journalReviewing": [
+    {
+      "venue": "IEEE Transactions on Software Engineering",
+      "abbreviation": "TSE",
+      "role": "Reviewer",
+      "url": "https://www.computer.org/csdl/journal/ts"
+    }
+  ],
+  "conferenceReviewing": [
+    {
+      "venue": "Conference on Empirical Methods in Natural Language Processing",
+      "abbreviation": "EMNLP",
+      "year": 2026,
+      "role": "Reviewer",
+      "url": "https://2026.emnlp.org/"
+    }
+  ]
+}

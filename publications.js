@@ -6,6 +6,8 @@ window.PUBLICATIONS = [
     "venue": "IEEE Transactions on Software Engineering",
     "shortVenue": "TSE",
     "year": 2026,
+    "type": "journal",
+    "topic": "agent_explainability",
     "url": "https://doi.org/10.1109/TSE.2026.3717765"
   },
   {
@@ -15,6 +17,8 @@ window.PUBLICATIONS = [
     "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
     "shortVenue": "AAAI",
     "year": 2026,
+    "type": "conference",
+    "topic": "agent_testing",
     "url": "https://doi.org/10.1609/aaai.v40i35.40176"
   },
   {
@@ -24,7 +28,13 @@ window.PUBLICATIONS = [
     "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
     "shortVenue": "ACL",
     "year": 2026,
-    "url": "https://aclanthology.org/2026.acl-long.1363/"
+    "type": "conference",
+    "topic": "agent_explainability",
+    "url": "https://aclanthology.org/2026.acl-long.1363/",
+    "presentation": {
+      "venue": "ACL 2026",
+      "format": "oral"
+    }
   },
   {
     "key": "chen2026orchjail",
@@ -33,6 +43,8 @@ window.PUBLICATIONS = [
     "venue": "Forty-third International Conference on Machine Learning",
     "shortVenue": "ICML",
     "year": 2026,
+    "type": "conference",
+    "topic": "agent_testing",
     "url": "https://proceedings.mlr.press/v306/chen26en.html"
   },
   {
@@ -42,6 +54,8 @@ window.PUBLICATIONS = [
     "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
     "shortVenue": "ACL",
     "year": 2026,
+    "type": "conference",
+    "topic": "agent_explainability",
     "url": "https://aclanthology.org/2026.acl-long.912/"
   },
   {
@@ -51,6 +65,8 @@ window.PUBLICATIONS = [
     "venue": "Findings of the Association for Computational Linguistics: ACL 2026",
     "shortVenue": "ACL",
     "year": 2026,
+    "type": "conference",
+    "topic": "agent_explainability",
     "url": "https://aclanthology.org/2026.findings-acl.1402/"
   },
   {
@@ -60,6 +76,8 @@ window.PUBLICATIONS = [
     "venue": "ACM Transactions on Software Engineering and Methodology",
     "shortVenue": "TOSEM",
     "year": 2025,
+    "type": "journal",
+    "topic": "software_quality",
     "url": "https://doi.org/10.1145/3709355"
   },
   {
@@ -69,6 +87,8 @@ window.PUBLICATIONS = [
     "venue": "Information and Software Technology",
     "shortVenue": "Information and Software Technology",
     "year": 2025,
+    "type": "journal",
+    "topic": "requirements_feedback",
     "url": "https://doi.org/10.1016/j.infsof.2024.107597"
   },
   {
@@ -78,6 +98,8 @@ window.PUBLICATIONS = [
     "venue": "ACM Transactions on Software Engineering and Methodology",
     "shortVenue": "TOSEM",
     "year": 2025,
+    "type": "journal",
+    "topic": "agent_testing",
     "url": "https://doi.org/10.1145/3696001"
   },
   {
@@ -87,6 +109,8 @@ window.PUBLICATIONS = [
     "venue": "IEEE Transactions on Software Engineering",
     "shortVenue": "TSE",
     "year": 2025,
+    "type": "journal",
+    "topic": "agent_testing",
     "url": "https://doi.org/10.1109/TSE.2024.3491193"
   },
   {
@@ -96,6 +120,8 @@ window.PUBLICATIONS = [
     "venue": "IEEE Transactions on Software Engineering",
     "shortVenue": "TSE",
     "year": 2025,
+    "type": "journal",
+    "topic": "software_quality",
     "url": "https://doi.org/10.1109/TSE.2025.3614469"
   },
   {
@@ -105,6 +131,8 @@ window.PUBLICATIONS = [
     "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
     "shortVenue": "AAAI",
     "year": 2025,
+    "type": "conference",
+    "topic": "agent_explainability",
     "url": "https://doi.org/10.1609/aaai.v39i15.33733"
   },
   {
@@ -114,6 +142,8 @@ window.PUBLICATIONS = [
     "venue": "软件学报",
     "shortVenue": "软件学报",
     "year": 2025,
+    "type": "journal",
+    "topic": "agent_testing",
     "url": "https://www.jos.org.cn/jos/article/abstract/7320?st=article_issue"
   },
   {
@@ -123,6 +153,8 @@ window.PUBLICATIONS = [
     "venue": "Proceedings of the 46th ieee/acm international conference on software engineering",
     "shortVenue": "ICSE",
     "year": 2024,
+    "type": "conference",
+    "topic": "software_quality",
     "url": "https://doi.org/10.1145/3597503.3623298"
   },
   {
@@ -132,6 +164,8 @@ window.PUBLICATIONS = [
     "venue": "2024 IEEE 24th International Conference on Software Quality, Reliability, and Security Companion (QRS-C)",
     "shortVenue": "2024 IEEE 24th International Conference on Software Quality, Reliability, and Security Companion (QRS-C)",
     "year": 2024,
+    "type": "conference",
+    "topic": "agent_testing",
     "url": "https://doi.org/10.1109/QRS-C63300.2024.00087"
   },
   {
@@ -141,6 +175,8 @@ window.PUBLICATIONS = [
     "venue": "Proceedings of the 33rd ACM SIGSOFT international symposium on software testing and analysis",
     "shortVenue": "ISSTA",
     "year": 2024,
+    "type": "conference",
+    "topic": "agent_testing",
     "url": "https://doi.org/10.1145/3650212.3680376"
   },
   {
@@ -150,6 +186,8 @@ window.PUBLICATIONS = [
     "venue": "2023 IEEE 34th International Symposium on Software Reliability Engineering (ISSRE)",
     "shortVenue": "2023 IEEE 34th International Symposium on Software Reliability Engineering (ISSRE)",
     "year": 2023,
+    "type": "conference",
+    "topic": "agent_testing",
     "url": "https://doi.org/10.1109/ISSRE59848.2023.00041"
   },
   {
@@ -159,6 +197,8 @@ window.PUBLICATIONS = [
     "venue": "2023 ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM)",
     "shortVenue": "2023 ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM)",
     "year": 2023,
+    "type": "conference",
+    "topic": "requirements_feedback",
     "url": "https://doi.org/10.1109/ESEM56168.2023.10304865"
   },
   {
@@ -168,6 +208,8 @@ window.PUBLICATIONS = [
     "venue": "软件学报",
     "shortVenue": "软件学报",
     "year": 2023,
+    "type": "journal",
+    "topic": "requirements_feedback",
     "url": "https://www.jos.org.cn/1000-9825/6697.htm"
   },
   {
@@ -177,6 +219,8 @@ window.PUBLICATIONS = [
     "venue": "Proceedings of the 16th ACM/IEEE international symposium on empirical software engineering and measurement",
     "shortVenue": "Proceedings of the 16th ACM/IEEE international symposium on empirical software engineering and measurement",
     "year": 2022,
+    "type": "conference",
+    "topic": "software_quality",
     "url": "https://doi.org/10.1145/3544902.3546257"
   },
   {
@@ -186,6 +230,8 @@ window.PUBLICATIONS = [
     "venue": "Information and Software Technology",
     "shortVenue": "Information and Software Technology",
     "year": 2022,
+    "type": "journal",
+    "topic": "requirements_feedback",
     "url": "https://doi.org/10.1016/j.infsof.2021.106770"
   },
   {
@@ -195,6 +241,8 @@ window.PUBLICATIONS = [
     "venue": "Requirements Engineering",
     "shortVenue": "Requirements Engineering",
     "year": 2022,
+    "type": "journal",
+    "topic": "requirements_feedback",
     "url": "https://doi.org/10.1007/s00766-022-00374-8"
   },
   {
@@ -204,6 +252,8 @@ window.PUBLICATIONS = [
     "venue": "Proceedings of the 44th international conference on software engineering",
     "shortVenue": "ICSE",
     "year": 2022,
+    "type": "conference",
+    "topic": "requirements_feedback",
     "url": "https://doi.org/10.1145/3510003.3510189"
   },
   {
@@ -213,7 +263,14 @@ window.PUBLICATIONS = [
     "venue": "2020 IEEE 28th International Requirements Engineering Conference (RE)",
     "shortVenue": "2020 IEEE 28th International Requirements Engineering Conference (RE)",
     "year": 2020,
-    "url": "https://doi.org/10.1109/RE48521.2020.00029"
+    "type": "conference",
+    "topic": "requirements_feedback",
+    "url": "https://doi.org/10.1109/RE48521.2020.00029",
+    "award": {
+      "venue": "IEEE RE 2020",
+      "nameEn": "Distinguished Paper Award",
+      "nameZh": "杰出论文奖"
+    }
   },
   {
     "key": "shi2020detection",
@@ -222,6 +279,8 @@ window.PUBLICATIONS = [
     "venue": "Proceedings of the ACM/IEEE 42nd International Conference on Software Engineering",
     "shortVenue": "ICSE",
     "year": 2020,
+    "type": "conference",
+    "topic": "requirements_feedback",
     "url": "https://doi.org/10.1145/3377811.3380356"
   },
   {
@@ -231,6 +290,8 @@ window.PUBLICATIONS = [
     "venue": "2019 6th International Conference on Dependable Systems and Their Applications (DSA)",
     "shortVenue": "2019 6th International Conference on Dependable Systems and Their Applications (DSA)",
     "year": 2020,
+    "type": "conference",
+    "topic": "software_quality",
     "url": "https://doi.org/10.1109/DSA.2019.00014"
   },
   {
@@ -240,6 +301,8 @@ window.PUBLICATIONS = [
     "venue": "Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering",
     "shortVenue": "FSE",
     "year": 2020,
+    "type": "conference",
+    "topic": "requirements_feedback",
     "url": "https://doi.org/10.1145/3368089.3417053"
   }
 ];
