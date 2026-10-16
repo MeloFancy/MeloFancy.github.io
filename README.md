@@ -50,11 +50,10 @@ Setup after the homepage has a public HTTPS address:
 
 These are aggregate measures, not visitor names or contact details. The homepage does not display visitor statistics.
 
-The Google Scholar link was supplied by the site owner. The OpenReview link points to an author search that returns the same papers as the CV; a personal OpenReview profile URL has not yet been confirmed. DBLP and GitHub are intentionally absent.
+The Google Scholar and OpenReview profile URLs were supplied by the site owner. DBLP and GitHub are intentionally absent.
 
 ## Information to add later
 
-- If available, replace the OpenReview author search with a confirmed personal profile URL.
 - If you want a downloadable CV, provide a public version that excludes private information.
 
 The public site intentionally leaves out the CV's date of birth, phone number, and project budgets. The source CV is not copied into this repository. Review all public content before publishing updates.
