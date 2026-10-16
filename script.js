@@ -191,8 +191,6 @@ function setLanguage(next) {
   const switcher = document.getElementById("language-switch");
   switcher.textContent = next === "zh" ? "EN" : "中文";
   switcher.setAttribute("aria-label", next === "zh" ? "Switch to English" : "切换到中文");
-  document.getElementById("institution-link").href = next === "zh"
-    ? "https://www.is.cas.cn/" : "https://english.is.cas.cn/";
   document.getElementById("publication-search").placeholder = translations[next].searchPlaceholder;
   document.getElementById("atlas-scroll").setAttribute("aria-label", translations[next].atlasScrollLabel);
   document.querySelector(".atlas-controls").setAttribute("aria-label", translations[next].atlasTypeLabel);
