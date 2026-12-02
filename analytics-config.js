@@ -3,5 +3,5 @@
 window.ANALYTICS_CONFIG = {
   websiteId: "",
   scriptUrl: "https://cloud.umami.is/script.js",
-  allowedHosts: []
+  allowedHosts: ["melofancy.github.io"]
 };

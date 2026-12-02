@@ -40,12 +40,12 @@ The page lists peer-reviewed conference and journal papers by year, with matchin
 
 ## Private visitor analytics
 
-The site is prepared for a private Umami dashboard. Tracking is **off** until an Umami website is created and `analytics-config.js` is filled with its website ID and exact production hostname in `allowedHosts`. The tracker runs only on that HTTPS hostname, never on localhost. No API key or password belongs in this repository. Leave Umami sharing disabled so visitor statistics remain visible only to the account owner.
+The site is prepared for a private Umami dashboard. Tracking is **off** until an Umami website is created and its website ID is added to `analytics-config.js`. The allowed production hostname is preset to `melofancy.github.io`; the tracker runs only on that HTTPS hostname, never on localhost. No API key or password belongs in this repository. Leave Umami sharing disabled so visitor statistics remain visible only to the account owner.
 
 Setup after the homepage has a public HTTPS address:
 
 1. Sign in to [Umami Cloud](https://cloud.umami.is/) (or a self-hosted Umami instance). In **Websites**, choose **Add website**, enter a name and the site's hostname, and save it. Keep the website in the personal account and do not create a Share URL.
-2. Open that website's **Edit → Tracking code** and copy only its `data-website-id` value. Put it in `websiteId` in `analytics-config.js`. Set `allowedHosts` to the exact production hostname in lowercase, for example `["melofancy.github.io"]`. For self-hosting, also set `scriptUrl` to the instance's HTTPS tracker script URL.
+2. Open that website's **Edit → Tracking code** and copy only its `data-website-id` value. Put it in `websiteId` in `analytics-config.js`. If using a custom domain, add that exact production hostname in lowercase to `allowedHosts`. For self-hosting, also set `scriptUrl` to the instance's HTTPS tracker script URL.
 3. Publish those file changes with the rest of the site. Visit the production URL once and check the Umami dashboard's realtime view. If it stays empty, check the browser Network panel for the tracker request and consider whether an ad blocker is blocking it.
 4. In the private Umami dashboard, use **Overview** for the day-by-day visits/pageviews trend; use the location, referrer, browser, and device breakdowns for audience summaries. Under **Events**, `publication-open` shows article-link clicks, with the `paper` property identifying the article. Contact and profile links have their own event names. These are click counts, not proof that an email was sent or a paper was read.
 
