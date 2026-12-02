@@ -6,13 +6,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / "content" / "publications"
 DEFAULT_BIB = Path("/root/autodl-tmp/My-Latex-Space/CV_yawen/publications_google.bib")
 SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_BIB
 TARGET = ROOT / "publications.js"
 JSON_TARGET = ROOT / "publications.json"
-LINKS = json.loads((Path(__file__).resolve().parent / "publication_links.json").read_text(encoding="utf-8"))
-TOPICS = json.loads((Path(__file__).resolve().parent / "publication_topics.json").read_text(encoding="utf-8"))
-AUTHOR_METADATA = json.loads((Path(__file__).resolve().parent / "publication_author_metadata.json").read_text(encoding="utf-8"))
+LINKS = json.loads((DATA / "links.json").read_text(encoding="utf-8"))
+TOPICS = json.loads((DATA / "topics.json").read_text(encoding="utf-8"))
+AUTHOR_METADATA = json.loads((DATA / "author_metadata.json").read_text(encoding="utf-8"))
 
 SHORT_VENUES = {
     "Empirical Methods in Natural Language Processing": "EMNLP",
@@ -122,7 +123,7 @@ def parse(text):
             record["presentation"] = PRESENTATIONS[key]
         records.append(record)
     if non_first_author_review:
-        print("Confirm whether these non-first-author papers need * before adding them to publication_author_metadata.json:")
+        print("Confirm whether these non-first-author papers need * before adding them to content/publications/author_metadata.json:")
         print("  " + ", ".join(non_first_author_review))
     return sorted(records, key=lambda pub: (-pub["year"], pub["title"].casefold()))
 

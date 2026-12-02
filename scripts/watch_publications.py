@@ -6,8 +6,9 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+DATA = HERE.parent / "content" / "publications"
 SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/root/autodl-tmp/My-Latex-Space/CV_yawen/publications_google.bib")
-WATCHED = [SOURCE, HERE / "publication_links.json", HERE / "publication_topics.json"]
+WATCHED = [SOURCE, DATA / "links.json", DATA / "topics.json", DATA / "author_metadata.json"]
 
 def snapshot():
     return tuple(path.stat().st_mtime_ns if path.exists() else None for path in WATCHED)

@@ -15,6 +15,13 @@
       "year": 2026,
       "role": "Reviewer",
       "url": "https://2026.emnlp.org/"
+    },
+    {
+      "venue": "IEEE International Symposium on Software Reliability Engineering",
+      "abbreviation": "ISSRE",
+      "year": 2027,
+      "role": "Research Track Program Committee Member",
+      "url": "https://conf.researchr.org/committee/issre-2027/issre-2027-papers-program-committee"
     }
   ]
 }
