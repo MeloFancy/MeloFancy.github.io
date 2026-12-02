@@ -1,5 +1,5 @@
 {
-  "displayOnPage": false,
+  "displayOnPage": true,
   "journalReviewing": [
     {
       "venue": "IEEE Transactions on Software Engineering",

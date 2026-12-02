@@ -2,7 +2,7 @@ const translations = {
   en: {
     position: "Associate Researcher",
     institution: "Institute of Software, Chinese Academy of Sciences",
-    navAbout: "About & Research", navRecruitment: "Join & Connect", navPublications: "Publications",
+    navAbout: "About & Research", navRecruitment: "Join & Connect", navPublications: "Publications", navService: "Academic service",
     introLabel: "ABOUT / RESEARCH",
     roleLine: "Associate Researcher @ ISCAS", headline: "Building trust in intelligent software.",
     aboutText: "I am an Associate Researcher at the Institute of Software, Chinese Academy of Sciences. My research explores how to test intelligent agents, assure software quality, and understand AI behavior.",
@@ -11,12 +11,13 @@ const translations = {
     recruitmentEmail: "Email me", recruitmentPapers: "Browse publications",
     publicationsLabel: "PUBLICATIONS", publicationsTitle: "Publications",
     publicationsLead: "Peer-reviewed journal and conference papers, grouped by year. * marks co-first or corresponding authorship when I am not the first-listed author.",
+    serviceLabel: "ACADEMIC SERVICE", serviceTitle: "Academic service", serviceLead: "Program committee and peer-review service.", serviceJournal: "JOURNAL", serviceConference: "CONFERENCE", serviceReviewer: "Reviewer", servicePc: "Program Committee Member", serviceResearchPc: "Research Track Program Committee Member",
     atlasTitle: "PUBLICATION OVERVIEW", atlasSubtitle: "A quick view of the work over time. Select a year or research direction to explore.",
     atlasFilter: "SHOW", atlasAll: "All papers", atlasTypeLabel: "Publication type", topicOther: "Other research",
     atlasTopicLabel: "Research direction", atlasAllTopics: "All directions", atlasChartLabel: "Publications by year",
     atlasShowYears: "Show all years", atlasHideYears: "Show recent years", atlasReset: "Reset filters",
-    topicAgentTesting: "Agent testing & debugging", topicAgentExplainability: "Agent explainability",
-    topicSoftwareQuality: "Software quality", topicRequirementsFeedback: "Requirements & feedback",
+    topicAgentReliability: "AI agent reliability & analysis",
+    topicSoftwareQuality: "Software quality engineering", topicRequirementsFeedback: "Requirements & user feedback",
     searchLabel: "Search publications", searchPlaceholder: "Search title, author, venue…",
     noResults: "No publications match your search.", pubCount: "papers", yearCount: "papers",
     journal: "Journal", conference: "Conference",
@@ -26,7 +27,7 @@ const translations = {
   zh: {
     position: "副研究员",
     institution: "中国科学院软件研究所",
-    navAbout: "关于与研究", navRecruitment: "招生与联系", navPublications: "论文发表",
+    navAbout: "关于与研究", navRecruitment: "招生与联系", navPublications: "论文发表", navService: "学术服务",
     introLabel: "关于 / 研究",
     roleLine: "副研究员 @ 中国科学院软件研究所", headline: "让智能软件更值得信赖。",
     aboutText: "我现任中国科学院软件研究所副研究员，研究智能体测试、软件质量保障与人工智能可解释性，关注如何发现智能系统的失效、理解其原因，并提升其可靠性。",
@@ -35,12 +36,13 @@ const translations = {
     recruitmentEmail: "邮件联系", recruitmentPapers: "浏览论文",
     publicationsLabel: "论文发表", publicationsTitle: "论文发表",
     publicationsLead: "按年份排列的同行评审期刊与会议论文。我不是第一作者时，* 表示共同一作或通讯作者。",
+    serviceLabel: "ACADEMIC SERVICE", serviceTitle: "学术服务", serviceLead: "学术会议程序委员会与同行评审服务。", serviceJournal: "期刊", serviceConference: "会议", serviceReviewer: "审稿人", servicePc: "程序委员会委员", serviceResearchPc: "Research Track 程序委员会委员",
     atlasTitle: "论文概览", atlasSubtitle: "按年份浏览研究成果；点击年份或研究方向筛选论文。",
     atlasFilter: "筛选", atlasAll: "全部论文", atlasTypeLabel: "论文类型", topicOther: "其他研究",
     atlasTopicLabel: "研究方向", atlasAllTopics: "全部方向", atlasChartLabel: "按年份统计的论文",
     atlasShowYears: "展开全部年份", atlasHideYears: "仅看最近年份", atlasReset: "重置筛选",
-    topicAgentTesting: "智能体测试与调试", topicAgentExplainability: "智能体可解释性",
-    topicSoftwareQuality: "软件质量", topicRequirementsFeedback: "需求与用户反馈",
+    topicAgentReliability: "智能体可靠性与失效分析",
+    topicSoftwareQuality: "软件质量工程", topicRequirementsFeedback: "需求与用户反馈",
     searchLabel: "搜索论文", searchPlaceholder: "搜索标题、作者或发表场所…",
     noResults: "没有找到符合条件的论文。", pubCount: "篇论文", yearCount: "篇",
     journal: "期刊", conference: "会议",
@@ -50,14 +52,14 @@ const translations = {
 };
 
 let pubs = Array.isArray(window.PUBLICATIONS) ? window.PUBLICATIONS : [];
+let academicService = null;
 let language = localStorage.getItem("yawen-language") === "zh" ? "zh" : "en";
 let selectedYear = null;
 let selectedType = "all";
 let selectedTopic = null;
 let showAllYears = false;
 const topicLabels = {
-  agent_testing: "topicAgentTesting",
-  agent_explainability: "topicAgentExplainability",
+  agent_reliability: "topicAgentReliability",
   software_quality: "topicSoftwareQuality",
   requirements_feedback: "topicRequirementsFeedback",
   other: "topicOther"
@@ -73,6 +75,34 @@ function authorHTML(authors) {
   return escapeHTML(authors)
     .replace(/Yawen Wang|王亚文/g, name => "<strong>" + name + "</strong>")
     .replace(/(<strong>(?:Yawen Wang|王亚文)<\/strong>)\*/g, "$1<strong>*</strong>");
+}
+
+function renderAcademicService(service) {
+  academicService = service;
+  const list = document.getElementById("service-list");
+  if (!list || !service?.displayOnPage) return;
+  const rows = [
+    ...(service.journalReviewing || []).map(item => ({...item, kind: "journal"})),
+    ...(service.conferenceReviewing || []).map(item => ({...item, kind: "conference"}))
+  ];
+  list.innerHTML = rows.map(item => {
+    const tr = translations[language];
+    const role = item.role?.includes("Research Track") ? tr.serviceResearchPc
+      : item.role?.includes("Program Committee") ? tr.servicePc : tr.serviceReviewer;
+    const venue = item.url
+      ? `<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.abbreviation || item.venue)}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`
+      : `<span>${escapeHTML(item.abbreviation || item.venue)}</span>`;
+    return `<article class="service-row"><span class="service-kind">${item.kind === "journal" ? tr.serviceJournal : tr.serviceConference}</span><div class="service-main">${venue}<p>${escapeHTML(item.venue)} · ${role}</p></div><span class="service-year">${item.year ? escapeHTML(item.year) : ""}</span></article>`;
+  }).join("");
+}
+
+async function loadAcademicService() {
+  try {
+    const response = await fetch("content/academic-service.json", {cache: "no-store"});
+    if (response.ok) renderAcademicService(await response.json());
+  } catch (_) {
+    // Academic service entries remain hidden if the content file is unavailable.
+  }
 }
 
 function awardHTML(award) {
@@ -203,6 +233,7 @@ function setLanguage(next) {
     node.setAttribute("title", translations[next][node.dataset.typeName]);
   });
   renderPublications();
+  if (academicService) renderAcademicService(academicService);
 }
 
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -248,6 +279,7 @@ document.getElementById("atlas-reset").addEventListener("click", () => {
   renderPublications();
 });
 setLanguage(language);
+loadAcademicService();
 
 async function refreshPublications() {
   try {

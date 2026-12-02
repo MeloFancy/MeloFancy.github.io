@@ -7,7 +7,7 @@
     "shortVenue": "TSE",
     "year": 2026,
     "type": "journal",
-    "topic": "agent_explainability",
+    "topic": "agent_reliability",
     "url": "https://doi.org/10.1109/TSE.2026.3717765"
   },
   {
@@ -18,7 +18,7 @@
     "shortVenue": "AAAI",
     "year": 2026,
     "type": "conference",
-    "topic": "agent_testing",
+    "topic": "agent_reliability",
     "url": "https://doi.org/10.1609/aaai.v40i35.40176"
   },
   {
@@ -29,7 +29,7 @@
     "shortVenue": "Findings of EMNLP 2026",
     "year": 2026,
     "type": "conference",
-    "topic": "agent_testing",
+    "topic": "agent_reliability",
     "url": "https://aclanthology.org/2026.findings-emnlp.1310/"
   },
   {
@@ -40,7 +40,7 @@
     "shortVenue": "ACL",
     "year": 2026,
     "type": "conference",
-    "topic": "agent_explainability",
+    "topic": "agent_reliability",
     "url": "https://aclanthology.org/2026.acl-long.1363/",
     "presentation": {
       "venue": "ACL 2026",
@@ -55,7 +55,7 @@
     "shortVenue": "ICML",
     "year": 2026,
     "type": "conference",
-    "topic": "agent_testing",
+    "topic": "agent_reliability",
     "url": "https://proceedings.mlr.press/v306/chen26en.html"
   },
   {
@@ -66,7 +66,7 @@
     "shortVenue": "ACL",
     "year": 2026,
     "type": "conference",
-    "topic": "agent_explainability",
+    "topic": "agent_reliability",
     "url": "https://aclanthology.org/2026.acl-long.912/"
   },
   {
@@ -77,7 +77,7 @@
     "shortVenue": "ACL",
     "year": 2026,
     "type": "conference",
-    "topic": "agent_explainability",
+    "topic": "agent_reliability",
     "url": "https://aclanthology.org/2026.findings-acl.1402/"
   },
   {
@@ -110,7 +110,7 @@
     "shortVenue": "TOSEM",
     "year": 2025,
     "type": "journal",
-    "topic": "agent_testing",
+    "topic": "agent_reliability",
     "url": "https://doi.org/10.1145/3696001"
   },
   {
@@ -121,7 +121,7 @@
     "shortVenue": "TSE",
     "year": 2025,
     "type": "journal",
-    "topic": "agent_testing",
+    "topic": "agent_reliability",
     "url": "https://doi.org/10.1109/TSE.2024.3491193"
   },
   {
@@ -143,7 +143,7 @@
     "shortVenue": "AAAI",
     "year": 2025,
     "type": "conference",
-    "topic": "agent_explainability",
+    "topic": "agent_reliability",
     "url": "https://doi.org/10.1609/aaai.v39i15.33733"
   },
   {
@@ -154,7 +154,7 @@
     "shortVenue": "软件学报",
     "year": 2025,
     "type": "journal",
-    "topic": "agent_testing",
+    "topic": "agent_reliability",
     "url": "https://www.jos.org.cn/jos/article/abstract/7320?st=article_issue"
   },
   {
@@ -176,7 +176,7 @@
     "shortVenue": "2024 IEEE 24th International Conference on Software Quality, Reliability, and Security Companion (QRS-C)",
     "year": 2024,
     "type": "conference",
-    "topic": "agent_testing",
+    "topic": "agent_reliability",
     "url": "https://doi.org/10.1109/QRS-C63300.2024.00087"
   },
   {
@@ -187,7 +187,7 @@
     "shortVenue": "ISSTA",
     "year": 2024,
     "type": "conference",
-    "topic": "agent_testing",
+    "topic": "agent_reliability",
     "url": "https://doi.org/10.1145/3650212.3680376"
   },
   {
@@ -198,7 +198,7 @@
     "shortVenue": "2023 IEEE 34th International Symposium on Software Reliability Engineering (ISSRE)",
     "year": 2023,
     "type": "conference",
-    "topic": "agent_testing",
+    "topic": "agent_reliability",
     "url": "https://doi.org/10.1109/ISSRE59848.2023.00041"
   },
   {
