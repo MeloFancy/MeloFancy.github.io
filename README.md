@@ -22,20 +22,20 @@ All asset paths are relative, so the site works at either URL. The empty `.nojek
 
 - Edit page copy in `index.html` and translations in `script.js`.
 - After changing site content, update the `<time id="last-updated-date" datetime="YYYY-MM-DD">` date in `index.html`. The displayed date follows the selected language; it is a content update date, not the visitor's current date.
-- Refresh the publication list after editing the CV bibliography:
+- Refresh the publication list after editing the original Google Scholar export at `/root/autodl-tmp/My-Latex-Space/CV_yawen/publications_google.bib`:
 
   ```bash
-  python scripts/update_publications.py /path/to/publications.bib
+  python scripts/update_publications.py
   ```
 
-  For a new paper, put its DOI or URL in the bibliography, or add a verified publisher/proceedings URL to `scripts/publication_links.json`. Add its research direction to `scripts/publication_topics.json`; until then, it appears under "Other research." To regenerate automatically during local editing, run `python scripts/watch_publications.py /path/to/publications.bib` alongside the preview server.
+  The script reads `publications_google.bib` by default. You can pass another bibliography path as an argument. Google Scholar exports usually omit DOI and URL fields, so add a verified publisher/proceedings URL for each new non-arXiv paper to `scripts/publication_links.json`. Add its research direction to `scripts/publication_topics.json`; until then, it appears under "Other research." To regenerate automatically while editing, run `python scripts/watch_publications.py` alongside the preview server.
 
 - Replace `assets/yawen-wang.jpg` to change the portrait. A 9:10 portrait at 900 × 1000 pixels or larger fits the current crop well; keep the face near the horizontal center with some space above the head.
 - Keep reviewer service records in `content/academic-service.json`. This file is not loaded by the page. Journal reviewing is recorded without a year; conference reviewing includes its year.
 - Paper awards are attached by bibliography key in `scripts/update_publications.py` so they survive publication-list regeneration. The RE 2020 Distinguished Paper Award is attached to `wang2020deep`.
 - Presentation formats are also attached by bibliography key. `wang2026deft` is marked as an ACL 2026 oral presentation.
 
-The page lists peer-reviewed conference and journal papers by year, with matching type icons at the start of every entry and one publication-page link per paper (on its title). The publication overview reads the generated `publications.json` feed and shows a vertical, stacked bar for each year, with conference and journal papers in separate colors. It shows the seven most recent years by default and can expand to all years. Year, direction, type, and text search filter the list. The generator also writes `publications.js` as an initial-render fallback. Open tabs check for a changed JSON feed every minute and when the tab becomes active, then redraw the overview and list. On GitHub Pages, a bibliography edit becomes visible only after the regenerated files are pushed and the static site is deployed. Entries marked only as arXiv or without a publication venue are omitted. The link file also corrects two issue years where the CV bibliography's year differs from the journal issue.
+The page lists peer-reviewed conference and journal papers by year, with matching type icons at the start of every entry and one publication-page link per paper (on its title). The publication overview reads the generated `publications.json` feed and shows a vertical, stacked bar for each year, with conference and journal papers in separate colors. It shows the seven most recent years by default and can expand to all years. Year, direction, type, and text search filter the list. The generator also writes `publications.js` as an initial-render fallback. Open tabs check for a changed JSON feed every minute and when the tab becomes active, then redraw the overview and list. On GitHub Pages, a bibliography edit becomes visible only after the regenerated files are pushed and the static site is deployed. Entries marked only as arXiv or without a publication venue are omitted. The link file also corrects publication metadata where the Google Scholar export is incomplete or differs from the final venue record.
 
 ## Private visitor analytics
 

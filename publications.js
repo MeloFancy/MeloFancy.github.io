@@ -22,6 +22,17 @@ window.PUBLICATIONS = [
     "url": "https://doi.org/10.1609/aaai.v40i35.40176"
   },
   {
+    "key": "wang2026causal",
+    "title": "Causal Attribution Meets Impact-aware Verification: Debugging LLM-based Multi-Agent Systems via Static–Dynamic Synergy",
+    "authors": "Yawen Wang, Wenjie Wu, Junjie Wang, Qing Wang",
+    "venue": "The 2026 Conference on Empirical Methods in Natural Language Processing",
+    "shortVenue": "EMNLP",
+    "year": 2026,
+    "type": "conference",
+    "topic": "agent_explainability",
+    "url": "https://aclanthology.org/2026.findings-emnlp.1310/"
+  },
+  {
     "key": "wang2026deft",
     "title": "DEFT: Demystifying VLN Failures via a Unified Dual-View Explainability Framework for LLM-based Agents",
     "authors": "Yawen Wang, Yihan Dai, Jianming Chen, Junjie Wang, Qing Wang",
@@ -49,7 +60,7 @@ window.PUBLICATIONS = [
   },
   {
     "key": "chen2026seeing",
-    "title": "Seeing the Whole Elephant: A Benchmark for Failure Attribution in LLM-based Multi-Agent Systems",
+    "title": "Seeing the whole elephant: A benchmark for failure attribution in llm-based multi-agent systems",
     "authors": "Mengzhuo Chen, Junjie Wang, Fangwen Mu, Yawen Wang, Zhe Liu, Huanxiang Feng, Qing Wang",
     "venue": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
     "shortVenue": "ACL",
@@ -93,7 +104,7 @@ window.PUBLICATIONS = [
   },
   {
     "key": "chen2025demo2test",
-    "title": "Demo2Test: Transfer testing of agent in competitive environment with failure demonstrations",
+    "title": "Demo2test: Transfer testing of agent in competitive environment with failure demonstrations",
     "authors": "Jianming Chen, Yawen Wang*, Junjie Wang, Xiaofei Xie, Dandan Wang, Qing Wang, Fanjiang Xu",
     "venue": "ACM Transactions on Software Engineering and Methodology",
     "shortVenue": "TOSEM",
@@ -214,7 +225,7 @@ window.PUBLICATIONS = [
   },
   {
     "key": "li2022tale",
-    "title": "A tale of two tasks: automated issue priority prediction with deep multi-task learning",
+    "title": "A tale of two tasks: Automated issue priority prediction with deep multi-task learning",
     "authors": "Yingling Li, Xing Che, Yuekai Huang, Junjie Wang, Song Wang, Yawen Wang, Qing Wang",
     "venue": "Proceedings of the 16th ACM/IEEE international symposium on empirical software engineering and measurement",
     "shortVenue": "Proceedings of the 16th ACM/IEEE international symposium on empirical software engineering and measurement",
@@ -298,7 +309,7 @@ window.PUBLICATIONS = [
     "key": "shi2020learning",
     "title": "Learning to extract transaction function from requirements: an industrial case on financial software",
     "authors": "Lin Shi, Mingyang Li, Mingzhe Xing, Yawen Wang, Qing Wang, Xinhua Peng, Weimin Liao, Guizhen Pi, Haiqing Wang",
-    "venue": "Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering",
+    "venue": "Proceedings of the 28th ACM joint meeting on European software engineering conference and symposium on the foundations of software engineering",
     "shortVenue": "FSE",
     "year": 2020,
     "type": "conference",

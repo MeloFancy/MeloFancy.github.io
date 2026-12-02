@@ -2,6 +2,7 @@
   "wang2026survey": "agent_explainability",
   "chen2026adversarial": "agent_testing",
   "wang2026deft": "agent_explainability",
+  "wang2026causal": "agent_explainability",
   "chen2026orchjail": "agent_testing",
   "chen2026seeing": "agent_explainability",
   "chen2026did": "agent_explainability",

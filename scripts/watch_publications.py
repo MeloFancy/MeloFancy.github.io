@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/root/autodl-tmp/My-Latex-Space/CV_yawen/publications.bib")
+SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/root/autodl-tmp/My-Latex-Space/CV_yawen/publications_google.bib")
 WATCHED = [SOURCE, HERE / "publication_links.json", HERE / "publication_topics.json"]
 
 def snapshot():

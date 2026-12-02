@@ -2,6 +2,7 @@
   "wang2026survey": {"url": "https://doi.org/10.1109/TSE.2026.3717765", "venue": "IEEE Transactions on Software Engineering"},
   "chen2026adversarial": {"url": "https://doi.org/10.1609/aaai.v40i35.40176"},
   "wang2026deft": {"url": "https://aclanthology.org/2026.acl-long.1363/"},
+  "wang2026causal": {"url": "https://aclanthology.org/2026.findings-emnlp.1310/"},
   "chen2026orchjail": {"url": "https://proceedings.mlr.press/v306/chen26en.html"},
   "chen2026seeing": {"url": "https://aclanthology.org/2026.acl-long.912/"},
   "chen2026did": {"url": "https://aclanthology.org/2026.findings-acl.1402/"},

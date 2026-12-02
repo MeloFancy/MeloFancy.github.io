@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Refresh the site's publication data from the CV's publications.bib file."""
+"""Refresh the site's publication data from the CV's Google Scholar export."""
 import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_BIB = Path("/root/autodl-tmp/My-Latex-Space/CV_yawen/publications.bib")
+DEFAULT_BIB = Path("/root/autodl-tmp/My-Latex-Space/CV_yawen/publications_google.bib")
 SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_BIB
 TARGET = ROOT / "publications.js"
 JSON_TARGET = ROOT / "publications.json"
@@ -16,6 +16,7 @@ TOPICS = json.loads((Path(__file__).resolve().parent / "publication_topics.json"
 SHORT_VENUES = {
     "International Conference on Machine Learning": "ICML",
     "Association for Computational Linguistics": "ACL",
+    "Empirical Methods in Natural Language Processing": "EMNLP",
     "AAAI Conference on Artificial Intelligence": "AAAI",
     "IEEE Transactions on Software Engineering": "TSE",
     "ACM Transactions on Software Engineering and Methodology": "TOSEM",
@@ -38,7 +39,9 @@ PRESENTATIONS = {
 }
 
 def clean(value):
-    return re.sub(r"\s+", " ", value.strip().strip("{}")).replace("{", "").replace("}", "")
+    value = value.strip().strip("{}").replace("{", "").replace("}", "")
+    value = value.replace(r"\textendash", "–").replace(r"\textemdash", "—").replace(r"\&", "&")
+    return re.sub(r"\s+", " ", value)
 
 def parse(text):
     records = []
