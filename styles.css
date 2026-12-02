@@ -82,9 +82,9 @@ section { scroll-margin-top: 30px; }
 .publications-heading h2 { margin: 0 0 10px; font: 700 clamp(31px, 4vw, 43px)/1.2 var(--heading); letter-spacing: -.055em; }
 .publications-heading p { max-width: 620px; margin: 0; color: var(--muted); font-size: 13px; }
 .pub-count { flex: none; padding: 7px 13px; border-radius: 99px; background: #fff0e8; color: #a96742; font-size: 11px; font-weight: 700; white-space: nowrap; }
-.service-list { display: grid; gap: 9px; max-width: 790px; margin-top: 24px; }
-.service-row { display: grid; grid-template-columns: 118px minmax(0,1fr) auto; align-items: center; gap: 14px; padding: 15px 17px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
-.service-kind { color: #84949f; font: 700 10px/1.4 var(--heading); letter-spacing: .12em; }
+.service-list { display: grid; max-width: 790px; margin-top: 17px; }
+.service-row { display: grid; grid-template-columns: 102px minmax(0,1fr) auto; align-items: center; gap: 12px; padding: 11px 2px; border-bottom: 1px solid var(--line); }
+.service-kind { color: #84949f; font: 700 10px/1.4 var(--heading); letter-spacing: .1em; }
 .service-main { min-width: 0; }
 .service-main a { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-size: 14px; font-weight: 700; }
 .service-main a:hover, .service-main a:focus-visible { color: var(--blue); }
@@ -194,7 +194,7 @@ section { scroll-margin-top: 30px; }
   .intro h1 { font-size: clamp(33px, 8.8vw, 44px); }
   .intro-lead { margin-top: 20px; font-size: 15px; }
   .recruitment-section, .publications-section, .service-section { padding: 29px 0 55px; }
-  .service-row { grid-template-columns: 1fr auto; gap: 4px 12px; padding: 13px 14px; }
+  .service-row { grid-template-columns: 1fr auto; gap: 3px 12px; padding: 10px 0; }
   .service-kind { grid-column: 1/-1; }
   .service-main a { font-size: 13px; }
   .section-heading { margin-bottom: 22px; }
