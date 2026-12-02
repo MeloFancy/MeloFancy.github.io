@@ -14,6 +14,7 @@ JSON_TARGET = ROOT / "publications.json"
 LINKS = json.loads((DATA / "links.json").read_text(encoding="utf-8"))
 TOPICS = json.loads((DATA / "topics.json").read_text(encoding="utf-8"))
 AUTHOR_METADATA = json.loads((DATA / "author_metadata.json").read_text(encoding="utf-8"))
+CCF = json.loads((DATA / "ccf.json").read_text(encoding="utf-8"))
 
 SHORT_VENUES = {
     "Empirical Methods in Natural Language Processing": "EMNLP",
@@ -117,6 +118,8 @@ def parse(text):
             "topic": TOPICS.get(key, "other"),
             "url": link["url"],
         }
+        if key in CCF:
+            record["ccf"] = CCF[key]
         if key in AWARDS:
             record["award"] = AWARDS[key]
         if key in PRESENTATIONS:

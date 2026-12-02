@@ -5,12 +5,12 @@ const translations = {
     navAbout: "About & Research", navRecruitment: "Join & Connect", navPublications: "Publications", navService: "Academic service",
     introLabel: "ABOUT / RESEARCH",
     roleLine: "Associate Researcher @ ISCAS", headline: "Building trust in intelligent software.",
-    aboutText: "I am an Associate Researcher at the Institute of Software, Chinese Academy of Sciences. My research explores how to test intelligent agents, assure software quality, and understand AI behavior.",
+    aboutText: "I am an Associate Researcher at the Institute of Software, Chinese Academy of Sciences, and received my PhD from the University of Chinese Academy of Sciences. I was advised by Prof. Qing Wang and currently work with Prof. Junjie Wang.",
     recruitmentLabel: "JOIN & CONNECT", recruitmentTitle: "Let's build more reliable AI.",
     recruitmentText: "Our group welcomes PhD and master's students, as well as research interns, year-round. If you're interested in agent testing, software quality, or AI interpretability, email me a brief introduction and CV.",
     recruitmentEmail: "Email me", recruitmentPapers: "Browse publications",
     publicationsLabel: "PUBLICATIONS", publicationsTitle: "Publications",
-    publicationsLead: "Peer-reviewed journal and conference papers, grouped by year. * marks co-first or corresponding authorship when I am not the first-listed author.",
+    publicationsLead: "Peer-reviewed journal and conference papers, grouped by year. CCF ratings are shown where applicable; * marks co-first or corresponding authorship when I am not the first-listed author.",
     serviceLabel: "ACADEMIC SERVICE", serviceTitle: "Academic service", serviceLead: "Program committee and peer-review service.", serviceJournal: "JOURNAL", serviceConference: "CONFERENCE", serviceReviewer: "Reviewer", servicePc: "Program Committee Member", serviceResearchPc: "Research Track Program Committee Member",
     atlasTitle: "PUBLICATION OVERVIEW", atlasSubtitle: "A quick view of the work over time. Select a year or research direction to explore.",
     atlasFilter: "SHOW", atlasAll: "All papers", atlasTypeLabel: "Publication type", topicOther: "Other research",
@@ -30,12 +30,12 @@ const translations = {
     navAbout: "关于与研究", navRecruitment: "招生与联系", navPublications: "论文发表", navService: "学术服务",
     introLabel: "关于 / 研究",
     roleLine: "副研究员 @ 中国科学院软件研究所", headline: "让智能软件更值得信赖。",
-    aboutText: "我现任中国科学院软件研究所副研究员，研究智能体测试、软件质量保障与人工智能可解释性，关注如何发现智能系统的失效、理解其原因，并提升其可靠性。",
+    aboutText: "我现任中国科学院软件研究所副研究员，博士毕业于中国科学院大学，博士导师为王青老师，目前在王俊杰研究员团队开展研究。我的研究关注智能体测试、软件质量保障与人工智能可解释性。",
     recruitmentLabel: "招生与联系", recruitmentTitle: "一起研究可靠的智能系统。",
     recruitmentText: "课题组常年招收博士生、硕士生和科研实习生。欢迎对智能体测试、软件质量保障和人工智能可解释性感兴趣的同学附简要介绍和简历邮件联系。",
     recruitmentEmail: "邮件联系", recruitmentPapers: "浏览论文",
     publicationsLabel: "论文发表", publicationsTitle: "论文发表",
-    publicationsLead: "按年份排列的同行评审期刊与会议论文。我不是第一作者时，* 表示共同一作或通讯作者。",
+    publicationsLead: "按年份排列的同行评审期刊与会议论文；适用时标注 CCF 等级。我不是第一作者时，* 表示共同一作或通讯作者。",
     serviceLabel: "ACADEMIC SERVICE", serviceTitle: "学术服务", serviceLead: "学术会议程序委员会与同行评审服务。", serviceJournal: "期刊", serviceConference: "会议", serviceReviewer: "审稿人", servicePc: "程序委员会委员", serviceResearchPc: "Research Track 程序委员会委员",
     atlasTitle: "论文概览", atlasSubtitle: "按年份浏览研究成果；点击年份或研究方向筛选论文。",
     atlasFilter: "筛选", atlasAll: "全部论文", atlasTypeLabel: "论文类型", topicOther: "其他研究",
@@ -114,6 +114,14 @@ function awardHTML(award) {
 function presentationHTML(presentation) {
   if (!presentation || presentation.format !== "oral") return "";
   return `<span class="publication-presentation"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 10a6 6 0 0 0 12 0M12 16v5m-4 0h8"/></svg><span>${escapeHTML(presentation.venue)} · ${translations[language].oralPresentation}</span></span>`;
+}
+
+function ccfHTML(ccf) {
+  if (!ccf) return "";
+  const title = ccf.source === "chinese-journal-2025"
+    ? "CCF High-quality Chinese Journal Classification (2025)"
+    : "CCF Recommended International Conference and Journal List (7th edition, 2026)";
+  return `<span class="ccf-badge" title="${title}">${escapeHTML(ccf.label)}</span>`;
 }
 
 function topicName(topic) {
@@ -195,7 +203,7 @@ function renderPublications() {
           <div>
             <h4><a href="${escapeHTML(pub.url)}" target="_blank" rel="noopener noreferrer" data-umami-event="publication-open" data-umami-event-paper="${escapeHTML(pub.key)}">${escapeHTML(pub.title)} <span aria-hidden="true">↗</span></a></h4>
             <p>${authorHTML(pub.authors)}</p>
-            <p class="publication-venue">${escapeHTML(pub.venue)}</p>
+            <p class="publication-venue">${escapeHTML(pub.venue)} ${ccfHTML(pub.ccf)}</p>
             ${awardHTML(pub.award)}
             ${presentationHTML(pub.presentation)}
           </div>
@@ -216,6 +224,10 @@ function setLanguage(next) {
     const value = translations[next][node.dataset.i18n];
     if (value !== undefined) node.textContent = value;
   });
+  const about = document.querySelector('[data-i18n="aboutText"]');
+  if (about) about.innerHTML = next === "zh"
+    ? '我现任中国科学院软件研究所副研究员，博士毕业于中国科学院大学，博士导师为<a href="https://people.ucas.ac.cn/~wangqing" target="_blank" rel="noopener noreferrer">王青老师</a>，目前在<a href="https://junjiewangiscas.github.io/" target="_blank" rel="noopener noreferrer">王俊杰研究员</a>团队开展研究。我的研究关注智能体测试、软件质量保障与人工智能可解释性。'
+    : 'I am an Associate Researcher at the Institute of Software, Chinese Academy of Sciences, and received my PhD from the University of Chinese Academy of Sciences. I was advised by <a href="https://people.ucas.ac.cn/~wangqing" target="_blank" rel="noopener noreferrer">Prof. Qing Wang</a> and currently work with <a href="https://junjiewangiscas.github.io/" target="_blank" rel="noopener noreferrer">Prof. Junjie Wang</a>.';
   const updated = document.getElementById("last-updated-date");
   const [year, month, day] = updated.dateTime.split("-").map(Number);
   updated.textContent = new Intl.DateTimeFormat(next === "zh" ? "zh-CN" : "en-GB", {
