@@ -231,7 +231,7 @@ window.PUBLICATIONS = [
     "shortVenue": "Proceedings of the 16th ACM/IEEE international symposium on empirical software engineering and measurement",
     "year": 2022,
     "type": "conference",
-    "topic": "software_quality",
+    "topic": "requirements_feedback",
     "url": "https://doi.org/10.1145/3544902.3546257"
   },
   {
