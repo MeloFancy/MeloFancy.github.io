@@ -11,6 +11,27 @@
     "chen2026orchjail",
     "chen2026did"
   ],
+  "reviewedNonFirstAuthors": [
+    "wang2026survey",
+    "chen2026adversarial",
+    "chen2026orchjail",
+    "chen2026seeing",
+    "chen2026did",
+    "wang2025roadmap",
+    "chen2025demo2test",
+    "ma2024diversity",
+    "liu2025seeing",
+    "chen2025understanding",
+    "吴泊逾2025干扰惰性序列的连续决策模型模糊测试",
+    "huang2024crashtranslator",
+    "wang2024agents",
+    "ma2024enhancing",
+    "wang2023fuzzing",
+    "li2022tale",
+    "li2022automated",
+    "shi2020detection",
+    "shi2020learning"
+  ],
   "authorOverrides": {
     "wang2026causal": [
       "Yawen Wang",

@@ -46,6 +46,7 @@ def clean(value):
 
 def parse(text):
     records = []
+    non_first_author_review = []
     for match in re.finditer(r"^@(\w+)\s*\{([^,]+),", text, re.M):
         start = match.end()
         depth = 1
@@ -94,6 +95,9 @@ def parse(text):
             ]
         if (short == "arXiv" or venue == "Manuscript") and not (link and link.get("venue")):
             continue
+        own_names = {"Yawen Wang", "王亚文"}
+        if any(author.rstrip("*") in own_names for author in authors[1:]) and key not in AUTHOR_METADATA.get("reviewedNonFirstAuthors", []):
+            non_first_author_review.append(key)
         if not link:
             if fields.get("doi"):
                 link = {"url": "https://doi.org/" + fields["doi"]}
@@ -117,6 +121,9 @@ def parse(text):
         if key in PRESENTATIONS:
             record["presentation"] = PRESENTATIONS[key]
         records.append(record)
+    if non_first_author_review:
+        print("Confirm whether these non-first-author papers need * before adding them to publication_author_metadata.json:")
+        print("  " + ", ".join(non_first_author_review))
     return sorted(records, key=lambda pub: (-pub["year"], pub["title"].casefold()))
 
 records = parse(SOURCE.read_text(encoding="utf-8"))

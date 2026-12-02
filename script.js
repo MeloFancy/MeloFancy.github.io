@@ -15,7 +15,7 @@ const translations = {
     atlasFilter: "SHOW", atlasAll: "All papers", atlasTypeLabel: "Publication type", topicOther: "Other research",
     atlasTopicLabel: "Research direction", atlasAllTopics: "All directions", atlasChartLabel: "Publications by year",
     atlasShowYears: "Show all years", atlasHideYears: "Show recent years", atlasReset: "Reset filters",
-    topicAgentTesting: "Agent testing", topicAgentExplainability: "Agent explainability",
+    topicAgentTesting: "Agent testing & debugging", topicAgentExplainability: "Agent explainability",
     topicSoftwareQuality: "Software quality", topicRequirementsFeedback: "Requirements & feedback",
     searchLabel: "Search publications", searchPlaceholder: "Search title, author, venue…",
     noResults: "No publications match your search.", pubCount: "papers", yearCount: "papers",
@@ -39,7 +39,7 @@ const translations = {
     atlasFilter: "筛选", atlasAll: "全部论文", atlasTypeLabel: "论文类型", topicOther: "其他研究",
     atlasTopicLabel: "研究方向", atlasAllTopics: "全部方向", atlasChartLabel: "按年份统计的论文",
     atlasShowYears: "展开全部年份", atlasHideYears: "仅看最近年份", atlasReset: "重置筛选",
-    topicAgentTesting: "智能体测试", topicAgentExplainability: "智能体可解释性",
+    topicAgentTesting: "智能体测试与调试", topicAgentExplainability: "智能体可解释性",
     topicSoftwareQuality: "软件质量", topicRequirementsFeedback: "需求与用户反馈",
     searchLabel: "搜索论文", searchPlaceholder: "搜索标题、作者或发表场所…",
     noResults: "没有找到符合条件的论文。", pubCount: "篇论文", yearCount: "篇",
@@ -70,7 +70,9 @@ function escapeHTML(value) {
 }
 
 function authorHTML(authors) {
-  return escapeHTML(authors).replace(/Yawen Wang|王亚文/g, name => "<strong>" + name + "</strong>");
+  return escapeHTML(authors)
+    .replace(/Yawen Wang|王亚文/g, name => "<strong>" + name + "</strong>")
+    .replace(/(<strong>(?:Yawen Wang|王亚文)<\/strong>)\*/g, "$1<strong>*</strong>");
 }
 
 function awardHTML(award) {

@@ -29,7 +29,7 @@ window.PUBLICATIONS = [
     "shortVenue": "Findings of EMNLP 2026",
     "year": 2026,
     "type": "conference",
-    "topic": "agent_explainability",
+    "topic": "agent_testing",
     "url": "https://aclanthology.org/2026.findings-emnlp.1310/"
   },
   {
