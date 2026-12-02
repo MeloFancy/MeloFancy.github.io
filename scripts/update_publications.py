@@ -82,9 +82,15 @@ def parse(text):
             authors.append(author)
         authors = AUTHOR_METADATA.get("authorOverrides", {}).get(key, authors)
         if key in AUTHOR_METADATA.get("starredAuthors", []):
+            # The first-listed author is never marked with an asterisk. Use
+            # either English or Chinese spelling for the author's own name.
+            own_names = {"Yawen Wang", "王亚文"}
+            first_author_is_self = bool(authors and authors[0].rstrip("*") in own_names)
             authors = [
-                author.rstrip("*") + "*" if author.rstrip("*") in ("Yawen Wang", "王亚文") else author
-                for author in authors
+                author.rstrip("*") + "*"
+                if index > 0 and not first_author_is_self and author.rstrip("*") in own_names
+                else author.rstrip("*")
+                for index, author in enumerate(authors)
             ]
         if (short == "arXiv" or venue == "Manuscript") and not (link and link.get("venue")):
             continue
