@@ -68,6 +68,9 @@ section { scroll-margin-top: 30px; }
 .intro-lead { max-width: 650px; margin: 25px 0 0; color: #596b7b; font-size: 16px; line-height: 1.9; }
 .intro-lead a { color: var(--blue); font-weight: 600; text-decoration: underline; text-decoration-color: #aab8e8; text-underline-offset: 3px; }
 .intro-lead a:hover { text-decoration-color: currentColor; }
+.intro-lead a.advisor-scholar { display: inline-flex; width: 16px; height: 16px; margin: 0 4px; align-items: center; justify-content: center; vertical-align: -3px; text-decoration: none; }
+.intro-lead a.advisor-scholar svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.intro-lead a.advisor-scholar:hover { color: var(--mint); }
 .recruitment-section, .publications-section, .service-section { padding: 38px 0 78px; border-top: 1px solid var(--line); }
 .section-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 30px; }
 .section-number { color: #94a4ad; font-size: 11px; font-weight: 700; }
