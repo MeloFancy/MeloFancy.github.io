@@ -1,7 +1,7 @@
 [
   {
     "key": "wang2026survey",
-    "title": "A Survey for LLM Agent Trajectory Analysis: From Failure Attribution to Enhancement",
+    "title": "A survey for llm agent trajectory analysis: From failure attribution to enhancement",
     "authors": "Junjie Wang, Yawen Wang, Mengzhuo Chen, Xiaofei Xie, Chunyang Chen, Fangwen Mu, Zhe Liu, Qing Wang",
     "venue": "IEEE Transactions on Software Engineering",
     "shortVenue": "TSE",
@@ -23,10 +23,10 @@
   },
   {
     "key": "wang2026causal",
-    "title": "Causal Attribution Meets Impact-aware Verification: Debugging LLM-based Multi-Agent Systems via Static–Dynamic Synergy",
+    "title": "Causal Attribution Meets Impact-aware Verification: Debugging LLM-based Multi-Agent Systems via Static--Dynamic Synergy",
     "authors": "Yawen Wang, Wenjie Wu, Junjie Wang, Qing Wang",
-    "venue": "The 2026 Conference on Empirical Methods in Natural Language Processing",
-    "shortVenue": "EMNLP",
+    "venue": "Findings of EMNLP 2026",
+    "shortVenue": "Findings of EMNLP 2026",
     "year": 2026,
     "type": "conference",
     "topic": "agent_explainability",
@@ -51,7 +51,7 @@
     "key": "chen2026orchjail",
     "title": "OrchJail: Jailbreaking Tool-Calling Text-to-Image Agents by Orchestration-Guided Fuzzing",
     "authors": "Jianming Chen, Yawen Wang*, Junjie Wang, Zhe Liu, Qing Wang, Fanjiang Xu",
-    "venue": "Forty-third International Conference on Machine Learning",
+    "venue": "Proceedings of the 43rd International Conference on Machine Learning",
     "shortVenue": "ICML",
     "year": 2026,
     "type": "conference",

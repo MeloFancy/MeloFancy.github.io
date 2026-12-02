@@ -28,7 +28,7 @@ All asset paths are relative, so the site works at either URL. The empty `.nojek
   python scripts/update_publications.py
   ```
 
-  The script reads `publications_google.bib` by default. You can pass another bibliography path as an argument. Google Scholar exports usually omit DOI and URL fields, so add a verified publisher/proceedings URL for each new non-arXiv paper to `scripts/publication_links.json`. Add its research direction to `scripts/publication_topics.json`; until then, it appears under "Other research." To regenerate automatically while editing, run `python scripts/watch_publications.py` alongside the preview server.
+  The script reads `publications_google.bib` by default. You can pass another bibliography path as an argument. Google Scholar exports usually omit DOI and URL fields, so add a verified publisher/proceedings URL for each new non-arXiv paper to `scripts/publication_links.json`. Add its research direction to `scripts/publication_topics.json`; until then, it appears under "Other research." The site bolds Yawen Wang's name automatically; author asterisks are kept separately in `scripts/publication_author_metadata.json` because Google Scholar does not export them. To regenerate automatically while editing, run `python scripts/watch_publications.py` alongside the preview server.
 
 - Replace `assets/yawen-wang.jpg` to change the portrait. A 9:10 portrait at 900 × 1000 pixels or larger fits the current crop well; keep the face near the horizontal center with some space above the head.
 - Keep reviewer service records in `content/academic-service.json`. This file is not loaded by the page. Journal reviewing is recorded without a year; conference reviewing includes its year.

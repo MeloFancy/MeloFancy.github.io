@@ -12,11 +12,12 @@ TARGET = ROOT / "publications.js"
 JSON_TARGET = ROOT / "publications.json"
 LINKS = json.loads((Path(__file__).resolve().parent / "publication_links.json").read_text(encoding="utf-8"))
 TOPICS = json.loads((Path(__file__).resolve().parent / "publication_topics.json").read_text(encoding="utf-8"))
+AUTHOR_METADATA = json.loads((Path(__file__).resolve().parent / "publication_author_metadata.json").read_text(encoding="utf-8"))
 
 SHORT_VENUES = {
+    "Empirical Methods in Natural Language Processing": "EMNLP",
     "International Conference on Machine Learning": "ICML",
     "Association for Computational Linguistics": "ACL",
-    "Empirical Methods in Natural Language Processing": "EMNLP",
     "AAAI Conference on Artificial Intelligence": "AAAI",
     "IEEE Transactions on Software Engineering": "TSE",
     "ACM Transactions on Software Engineering and Methodology": "TOSEM",
@@ -69,6 +70,7 @@ def parse(text):
                 i += 1
             fields[field.group(1).lower()] = clean(block[value_start:i - 1])
         link = LINKS.get(match.group(2).strip())
+        key = match.group(2).strip()
         venue = (link or {}).get("venue") or fields.get("booktitle") or fields.get("journal") or "Manuscript"
         short = next((abbr for name, abbr in SHORT_VENUES.items() if name.lower() in venue.lower()), venue)
         authors = []
@@ -78,7 +80,13 @@ def parse(text):
                 surname, given = author.split(",", 1)
                 author = given.strip() + " " + surname.strip()
             authors.append(author)
-        if short == "arXiv" or venue == "Manuscript":
+        authors = AUTHOR_METADATA.get("authorOverrides", {}).get(key, authors)
+        if key in AUTHOR_METADATA.get("starredAuthors", []):
+            authors = [
+                author.rstrip("*") + "*" if author.rstrip("*") in ("Yawen Wang", "王亚文") else author
+                for author in authors
+            ]
+        if (short == "arXiv" or venue == "Manuscript") and not (link and link.get("venue")):
             continue
         if not link:
             if fields.get("doi"):
@@ -87,7 +95,6 @@ def parse(text):
                 link = {"url": fields["url"]}
             else:
                 raise ValueError(f"No publication page for {match.group(2).strip()}; add a DOI, URL, or link override")
-        key = match.group(2).strip()
         record = {
             "key": key,
             "title": fields.get("title", ""),
@@ -95,7 +102,7 @@ def parse(text):
             "venue": venue,
             "shortVenue": short,
             "year": link.get("year", int(fields.get("year", "0"))),
-            "type": "journal" if match.group(1).lower() == "article" else "conference",
+            "type": (link or {}).get("type") or ("journal" if match.group(1).lower() == "article" else "conference"),
             "topic": TOPICS.get(key, "other"),
             "url": link["url"],
         }

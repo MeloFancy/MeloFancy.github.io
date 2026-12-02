@@ -1,9 +1,9 @@
 {
-  "wang2026survey": {"url": "https://doi.org/10.1109/TSE.2026.3717765", "venue": "IEEE Transactions on Software Engineering"},
+  "wang2026survey": {"url": "https://doi.org/10.1109/TSE.2026.3717765", "venue": "IEEE Transactions on Software Engineering", "type": "journal"},
   "chen2026adversarial": {"url": "https://doi.org/10.1609/aaai.v40i35.40176"},
   "wang2026deft": {"url": "https://aclanthology.org/2026.acl-long.1363/"},
-  "wang2026causal": {"url": "https://aclanthology.org/2026.findings-emnlp.1310/"},
-  "chen2026orchjail": {"url": "https://proceedings.mlr.press/v306/chen26en.html"},
+  "wang2026causal": {"url": "https://aclanthology.org/2026.findings-emnlp.1310/", "venue": "Findings of EMNLP 2026", "type": "conference"},
+  "chen2026orchjail": {"url": "https://proceedings.mlr.press/v306/chen26en.html", "venue": "Proceedings of the 43rd International Conference on Machine Learning", "type": "conference"},
   "chen2026seeing": {"url": "https://aclanthology.org/2026.acl-long.912/"},
   "chen2026did": {"url": "https://aclanthology.org/2026.findings-acl.1402/"},
   "wang2025roadmap": {"url": "https://doi.org/10.1145/3709355"},
