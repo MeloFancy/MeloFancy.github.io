@@ -1,7 +1,9 @@
 {
   "wang2026survey": {"label": "CCF-A"},
   "chen2026adversarial": {"label": "CCF-A"},
+  "wang2026causal": {"label": "CCF-B†", "source": "main-venue"},
   "wang2026deft": {"label": "CCF-A"},
+  "chen2026did": {"label": "CCF-A†", "source": "main-venue"},
   "chen2026orchjail": {"label": "CCF-A"},
   "chen2026seeing": {"label": "CCF-A"},
   "wang2025roadmap": {"label": "CCF-A"},
@@ -12,6 +14,7 @@
   "chen2025understanding": {"label": "CCF-A"},
   "吴泊逾2025干扰惰性序列的连续决策模型模糊测试": {"label": "CCF-T1", "source": "chinese-journal-2025"},
   "huang2024crashtranslator": {"label": "CCF-A"},
+  "wang2024agents": {"label": "CCF-C†", "source": "main-venue"},
   "ma2024enhancing": {"label": "CCF-A"},
   "wang2023fuzzing": {"label": "CCF-B"},
   "wang2023pros": {"label": "CCF-B"},

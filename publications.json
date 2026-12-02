@@ -36,7 +36,11 @@
     "year": 2026,
     "type": "conference",
     "topic": "agent_reliability",
-    "url": "https://aclanthology.org/2026.findings-emnlp.1310/"
+    "url": "https://aclanthology.org/2026.findings-emnlp.1310/",
+    "ccf": {
+      "label": "CCF-B†",
+      "source": "main-venue"
+    }
   },
   {
     "key": "wang2026deft",
@@ -93,7 +97,11 @@
     "year": 2026,
     "type": "conference",
     "topic": "agent_reliability",
-    "url": "https://aclanthology.org/2026.findings-acl.1402/"
+    "url": "https://aclanthology.org/2026.findings-acl.1402/",
+    "ccf": {
+      "label": "CCF-A†",
+      "source": "main-venue"
+    }
   },
   {
     "key": "wang2025roadmap",
@@ -217,7 +225,11 @@
     "year": 2024,
     "type": "conference",
     "topic": "agent_reliability",
-    "url": "https://doi.org/10.1109/QRS-C63300.2024.00087"
+    "url": "https://doi.org/10.1109/QRS-C63300.2024.00087",
+    "ccf": {
+      "label": "CCF-C†",
+      "source": "main-venue"
+    }
   },
   {
     "key": "ma2024enhancing",
