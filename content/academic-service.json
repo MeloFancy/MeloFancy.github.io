@@ -5,6 +5,7 @@
       "venue": "IEEE Transactions on Software Engineering",
       "abbreviation": "TSE",
       "role": "Reviewer",
+      "ccf": "CCF-A",
       "url": "https://www.computer.org/csdl/journal/ts"
     }
   ],
@@ -14,6 +15,7 @@
       "abbreviation": "EMNLP",
       "year": 2026,
       "role": "Reviewer",
+      "ccf": "CCF-B",
       "url": "https://2026.emnlp.org/"
     },
     {
@@ -21,6 +23,7 @@
       "abbreviation": "ISSRE",
       "year": 2027,
       "role": "Research Track Program Committee Member",
+      "ccf": "CCF-B",
       "url": "https://conf.researchr.org/committee/issre-2027/issre-2027-papers-program-committee"
     }
   ]

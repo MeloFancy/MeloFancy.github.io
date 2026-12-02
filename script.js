@@ -10,9 +10,11 @@ const translations = {
     recruitmentText: "Our group welcomes PhD and master's students, as well as research interns, year-round. If you're interested in agent testing, software quality, or AI interpretability, email me a brief introduction and CV.",
     recruitmentEmail: "Email me", recruitmentPapers: "Browse publications",
     publicationsLabel: "PUBLICATIONS", publicationsTitle: "Publications",
-    publicationsLead: "Peer-reviewed journal and conference papers, grouped by year. † marks the main-conference rating for a Findings or companion paper; * marks co-first or corresponding authorship when I am not the first-listed author.",
-    ccfMainVenueNote: "Main-conference rating only; this Findings/companion format is not independently rated by CCF.",
-    serviceLabel: "ACADEMIC SERVICE", serviceTitle: "Academic service", serviceLead: "Program committee and peer-review service.", serviceJournal: "JOURNAL", serviceConference: "CONFERENCE", serviceReviewer: "Reviewer", servicePc: "Program Committee Member", serviceResearchPc: "Research Track Program Committee Member",
+    publicationsLead: "Peer-reviewed journal and conference papers, grouped by year. * marks co-first or corresponding authorship.",
+    ccfMainVenueNote: "Main-conference rating only.",
+    ccfRecommendedTitle: "CCF Recommended International Conference and Journal List (7th edition, 2026)",
+    ccfChineseJournalTitle: "CCF High-quality Chinese Journal Classification (2025)",
+    serviceLabel: "ACADEMIC SERVICE", serviceTitle: "Academic service", serviceLead: "Program committee and peer-review service.", serviceJournal: "JOURNAL", serviceConference: "CONFERENCE", serviceReviewer: "Reviewer", servicePc: "Program Committee Member", serviceResearchPc: "Research Track Program Committee Member", serviceCcfTitle: "CCF Recommended International Conference and Journal List (7th edition, 2026)",
     atlasTitle: "PUBLICATION OVERVIEW", atlasSubtitle: "A quick view of the work over time. Select a year or research direction to explore.",
     atlasFilter: "SHOW", atlasAll: "All papers", atlasTypeLabel: "Publication type", topicOther: "Other research",
     atlasTopicLabel: "Research direction", atlasAllTopics: "All directions", atlasChartLabel: "Publications by year",
@@ -36,9 +38,11 @@ const translations = {
     recruitmentText: "课题组常年招收博士生、硕士生和科研实习生。欢迎对智能体测试、软件质量保障和人工智能可解释性感兴趣的同学附简要介绍和简历邮件联系。",
     recruitmentEmail: "邮件联系", recruitmentPapers: "浏览论文",
     publicationsLabel: "论文发表", publicationsTitle: "论文发表",
-    publicationsLead: "按年份排列的同行评审期刊与会议论文。† 表示该 Findings 或 companion 论文标注的是主会等级；我不是第一作者时，* 表示共同一作或通讯作者。",
-    ccfMainVenueNote: "此处标注主会等级；CCF 未对该 Findings/companion 形式单独定级。",
-    serviceLabel: "ACADEMIC SERVICE", serviceTitle: "学术服务", serviceLead: "学术会议程序委员会与同行评审服务。", serviceJournal: "期刊", serviceConference: "会议", serviceReviewer: "审稿人", servicePc: "程序委员会委员", serviceResearchPc: "Research Track 程序委员会委员",
+    publicationsLead: "按年份排列的同行评审期刊与会议论文。* 表示共同一作或通讯作者。",
+    ccfMainVenueNote: "仅标注主会等级。",
+    ccfRecommendedTitle: "CCF 推荐国际学术会议和期刊目录（第七版，2026）",
+    ccfChineseJournalTitle: "CCF 高质量中文科技期刊分级目录（2025）",
+    serviceLabel: "ACADEMIC SERVICE", serviceTitle: "学术服务", serviceLead: "学术会议程序委员会与同行评审服务。", serviceJournal: "期刊", serviceConference: "会议", serviceReviewer: "审稿人", servicePc: "程序委员会委员", serviceResearchPc: "Research Track 程序委员会委员", serviceCcfTitle: "CCF 推荐国际学术会议和期刊目录（第七版，2026）",
     atlasTitle: "论文概览", atlasSubtitle: "按年份浏览研究成果；点击年份或研究方向筛选论文。",
     atlasFilter: "筛选", atlasAll: "全部论文", atlasTypeLabel: "论文类型", topicOther: "其他研究",
     atlasTopicLabel: "研究方向", atlasAllTopics: "全部方向", atlasChartLabel: "按年份统计的论文",
@@ -91,10 +95,16 @@ function renderAcademicService(service) {
     const tr = translations[language];
     const role = item.role?.includes("Research Track") ? tr.serviceResearchPc
       : item.role?.includes("Program Committee") ? tr.servicePc : tr.serviceReviewer;
-    const venue = item.url
-      ? `<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(item.abbreviation || item.venue)}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`
-      : `<span>${escapeHTML(item.abbreviation || item.venue)}</span>`;
-    return `<article class="service-row"><span class="service-kind">${item.kind === "journal" ? tr.serviceJournal : tr.serviceConference}</span><div class="service-main">${venue}<p>${escapeHTML(item.venue)} · ${role}</p></div><span class="service-year">${item.year ? escapeHTML(item.year) : ""}</span></article>`;
+    const kindLabel = item.kind === "journal" ? tr.serviceJournal : tr.serviceConference;
+    const abbreviation = escapeHTML(item.abbreviation || item.venue);
+    const venueName = escapeHTML(item.venue);
+    const fullVenueLink = item.url
+      ? `<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${venueName}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`
+      : `<span>${venueName}</span>`;
+    const ccfBadge = item.ccf
+      ? `<span class="service-ccf" title="${tr.serviceCcfTitle}">${escapeHTML(item.ccf)}</span>`
+      : "";
+    return `<article class="service-row"><span class="service-kind-icon ${item.kind}" role="img" aria-label="${kindLabel}" title="${kindLabel}">${paperTypeIcon(item.kind)}</span><div class="service-main"><div class="service-heading"><span class="service-abbreviation">${abbreviation}</span><strong class="service-role">${role}</strong><span class="service-year">${item.year ? escapeHTML(item.year) : ""}</span></div><p class="service-venue">${fullVenueLink}${ccfBadge}</p></div></article>`;
   }).join("");
 }
 
@@ -122,9 +132,9 @@ function ccfHTML(ccf) {
   if (!ccf) return "";
   const title = ccf.source === "main-venue"
     ? translations[language].ccfMainVenueNote
-    : ccf.source === "chinese-journal-2025"
-      ? "CCF High-quality Chinese Journal Classification (2025)"
-      : "CCF Recommended International Conference and Journal List (7th edition, 2026)";
+      : ccf.source === "chinese-journal-2025"
+      ? translations[language].ccfChineseJournalTitle
+      : translations[language].ccfRecommendedTitle;
   return `<span class="ccf-badge" title="${title}">${escapeHTML(ccf.label)}</span>`;
 }
 
@@ -230,8 +240,8 @@ function setLanguage(next) {
   });
   const about = document.querySelector('[data-i18n="aboutText"]');
   if (about) about.innerHTML = next === "zh"
-    ? '我现任中国科学院软件研究所副研究员，博士毕业于中国科学院大学，博士导师为研究员<a href="https://people.ucas.ac.cn/~wangqing" target="_blank" rel="noopener noreferrer">王青</a><a class="advisor-scholar" href="https://scholar.google.com/citations?user=t1DbhhoAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer" title="王青 · Google Scholar" aria-label="王青的 Google Scholar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6c3.5 3 8.5 3 12 0v-6M21 10v7"/></svg></a>，目前在研究员<a href="https://junjiewangiscas.github.io/" target="_blank" rel="noopener noreferrer">王俊杰</a><a class="advisor-scholar" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=FkLKCRMAAAAJ" target="_blank" rel="noopener noreferrer" title="王俊杰 · Google Scholar" aria-label="王俊杰的 Google Scholar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6c3.5 3 8.5 3 12 0v-6M21 10v7"/></svg></a>团队开展研究。我的研究关注智能体测试、软件质量保障与人工智能可解释性。'
-    : 'I am an Associate Researcher at the Institute of Software, Chinese Academy of Sciences, and received my PhD from the University of Chinese Academy of Sciences. I was advised by Researcher <a href="https://people.ucas.ac.cn/~wangqing" target="_blank" rel="noopener noreferrer">Qing Wang</a><a class="advisor-scholar" href="https://scholar.google.com/citations?user=t1DbhhoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Qing Wang · Google Scholar" aria-label="Qing Wang Google Scholar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6c3.5 3 8.5 3 12 0v-6M21 10v7"/></svg></a> and currently work in the group led by Researcher <a href="https://junjiewangiscas.github.io/" target="_blank" rel="noopener noreferrer">Junjie Wang</a><a class="advisor-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=FkLKCRMAAAAJ" target="_blank" rel="noopener noreferrer" title="Junjie Wang · Google Scholar" aria-label="Junjie Wang Google Scholar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6c3.5 3 8.5 3 12 0v-6M21 10v7"/></svg></a>.';
+    ? '我现任中国科学院软件研究所副研究员，博士毕业于中国科学院大学，博士导师为<a href="https://people.ucas.ac.cn/~wangqing" target="_blank" rel="noopener noreferrer">王青</a><a class="advisor-scholar" href="https://scholar.google.com/citations?user=t1DbhhoAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer" title="王青 · Google Scholar" aria-label="王青的 Google Scholar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6c3.5 3 8.5 3 12 0v-6M21 10v7"/></svg></a>研究员，目前在<a href="https://junjiewangiscas.github.io/" target="_blank" rel="noopener noreferrer">王俊杰</a><a class="advisor-scholar" href="https://scholar.google.com/citations?hl=zh-CN&amp;user=FkLKCRMAAAAJ" target="_blank" rel="noopener noreferrer" title="王俊杰 · Google Scholar" aria-label="王俊杰的 Google Scholar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6c3.5 3 8.5 3 12 0v-6M21 10v7"/></svg></a>研究员团队开展研究。我的研究关注智能体测试、软件质量保障与人工智能可解释性。'
+    : 'I am an Associate Researcher at the Institute of Software, Chinese Academy of Sciences, and received my PhD from the University of Chinese Academy of Sciences. I was advised by Prof. <a href="https://people.ucas.ac.cn/~wangqing" target="_blank" rel="noopener noreferrer">Qing Wang</a><a class="advisor-scholar" href="https://scholar.google.com/citations?user=t1DbhhoAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Qing Wang · Google Scholar" aria-label="Qing Wang Google Scholar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6c3.5 3 8.5 3 12 0v-6M21 10v7"/></svg></a> and currently work in the group led by Prof. <a href="https://junjiewangiscas.github.io/" target="_blank" rel="noopener noreferrer">Junjie Wang</a><a class="advisor-scholar" href="https://scholar.google.com/citations?hl=en&amp;user=FkLKCRMAAAAJ" target="_blank" rel="noopener noreferrer" title="Junjie Wang · Google Scholar" aria-label="Junjie Wang Google Scholar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5zM6 11v6c3.5 3 8.5 3 12 0v-6M21 10v7"/></svg></a>.';
   const updated = document.getElementById("last-updated-date");
   const [year, month, day] = updated.dateTime.split("-").map(Number);
   updated.textContent = new Intl.DateTimeFormat(next === "zh" ? "zh-CN" : "en-GB", {
