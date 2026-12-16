@@ -46,6 +46,23 @@ def clean(value):
     value = value.replace(r"\textendash", "–").replace(r"\textemdash", "—").replace(r"\&", "&")
     return re.sub(r"\s+", " ", value)
 
+def ccf_for_venue(venue):
+    """Resolve a publication venue to its maintained CCF venue record."""
+    normalized = clean(venue).casefold()
+    for alias in CCF["venueAliases"]:
+        if alias["match"].casefold() in normalized:
+            rating = CCF["venues"].get(alias["venue"])
+            if not rating:
+                raise ValueError(f"Unknown CCF venue key {alias['venue']!r} for {venue!r}")
+            result = {"label": rating["label"]}
+            if alias.get("mainVenueOnly"):
+                result["label"] += "†"
+                result["source"] = "main-venue"
+            elif rating.get("list") == "chinese-journals-2025":
+                result["source"] = "chinese-journal-2025"
+            return result
+    return None
+
 def parse(text):
     records = []
     non_first_author_review = []
@@ -118,8 +135,9 @@ def parse(text):
             "topic": TOPICS.get(key, "other"),
             "url": link["url"],
         }
-        if key in CCF:
-            record["ccf"] = CCF[key]
+        ccf = ccf_for_venue(venue)
+        if ccf:
+            record["ccf"] = ccf
         if key in AWARDS:
             record["award"] = AWARDS[key]
         if key in PRESENTATIONS:
