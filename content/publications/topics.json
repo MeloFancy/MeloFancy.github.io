@@ -26,5 +26,6 @@
   "wang2020deep": "requirements_feedback",
   "shi2020detection": "requirements_feedback",
   "wang2020learning": "other",
-  "shi2020learning": "requirements_feedback"
+  "shi2020learning": "requirements_feedback",
+  "wang2026flat": "agent_reliability"
 }

@@ -61,6 +61,20 @@
     }
   },
   {
+    "key": "wang2026flat",
+    "title": "From Flat Logs to Dependency Graphs: Hierarchical Failure Attribution for LLM Multi-Agent Systems",
+    "authors": "Yawen Wang, Wenjie Wu, Junjie Wang, Qing Wang",
+    "venue": "IEEE Transactions on Software Engineering",
+    "shortVenue": "TSE",
+    "year": 2026,
+    "type": "journal",
+    "topic": "agent_reliability",
+    "url": "https://arxiv.org/abs/2602.23701",
+    "ccf": {
+      "label": "CCF-A"
+    }
+  },
+  {
     "key": "chen2026orchjail",
     "title": "OrchJail: Jailbreaking Tool-Calling Text-to-Image Agents by Orchestration-Guided Fuzzing",
     "authors": "Jianming Chen, Yawen Wang*, Junjie Wang, Zhe Liu, Qing Wang, Fanjiang Xu",
