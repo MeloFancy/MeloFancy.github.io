@@ -1,8 +1,8 @@
 {
   "displayOnPage": true,
   "entries": [
-    {"venueId": "TSE", "role": "Reviewer", "url": "https://www.computer.org/csdl/journal/ts"},
-    {"venueId": "EMNLP", "year": 2026, "role": "Reviewer", "url": "https://2026.emnlp.org/"},
-    {"venueId": "ISSRE", "year": 2027, "role": "Research Track Program Committee Member", "url": "https://conf.researchr.org/committee/issre-2027/issre-2027-papers-program-committee"}
+    {"venueId": "TSE", "role": "reviewer", "url": "https://www.computer.org/csdl/journal/ts"},
+    {"venueId": "EMNLP", "year": 2026, "role": "reviewer", "url": "https://2026.emnlp.org/"},
+    {"venueId": "ISSRE", "year": 2027, "role": "researchTrackProgramCommittee", "url": "https://conf.researchr.org/committee/issre-2027/issre-2027-papers-program-committee"}
   ]
 }

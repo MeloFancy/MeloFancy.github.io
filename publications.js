@@ -60,8 +60,8 @@ window.PUBLICATIONS = [
       "label": "CCF-A"
     },
     "presentation": {
-      "venue": "ACL 2026",
-      "format": "oral"
+      "format": "oral",
+      "venue": "ACL 2026"
     }
   },
   {
@@ -398,9 +398,9 @@ window.PUBLICATIONS = [
       "label": "CCF-B"
     },
     "award": {
-      "venue": "IEEE RE 2020",
       "nameEn": "Distinguished Paper Award",
-      "nameZh": "杰出论文奖"
+      "nameZh": "杰出论文奖",
+      "venue": "RE 2020"
     }
   },
   {
@@ -446,3 +446,21 @@ window.PUBLICATIONS = [
     }
   }
 ];
+window.PUBLICATION_TOPICS = {
+  "agent_reliability": {
+    "en": "AI agent quality, safety & behavior analysis",
+    "zh": "智能体质量、安全与行为分析"
+  },
+  "software_quality": {
+    "en": "Traditional software testing & quality",
+    "zh": "传统软件测试与质量保障"
+  },
+  "requirements_feedback": {
+    "en": "Requirements & user feedback",
+    "zh": "需求与用户反馈"
+  },
+  "other": {
+    "en": "Other research",
+    "zh": "其他研究"
+  }
+};

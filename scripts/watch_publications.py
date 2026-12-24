@@ -4,13 +4,14 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from publication_paths import DATA, DEFAULT_BIB
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parent / "content" / "publications"
-SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/root/autodl-tmp/My-Latex-Space/CV_yawen/publications_google.bib")
-WATCHED = [SOURCE, HERE / "update_publications.py", *(
+SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_BIB
+WATCHED = [SOURCE, HERE / "update_publications.py", HERE / "publication_paths.py", *(
     DATA / name for name in (
-        "links.json", "topics.json", "author_metadata.json", "venues.json", "ccf.json", "overrides.json"
+        "links.json", "topics.json", "topic_definitions.json", "highlights.json",
+        "author_metadata.json", "venues.json", "ccf.json", "overrides.json"
     )
 )]
 

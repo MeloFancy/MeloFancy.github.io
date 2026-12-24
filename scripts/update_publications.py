@@ -4,10 +4,8 @@ import json
 import re
 import sys
 from pathlib import Path
+from publication_paths import ROOT, DATA, DEFAULT_BIB
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "content" / "publications"
-DEFAULT_BIB = Path("/root/autodl-tmp/My-Latex-Space/CV_yawen/publications_google.bib")
 SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_BIB
 TARGET = ROOT / "publications.js"
 JSON_TARGET = ROOT / "publications.json"
@@ -17,18 +15,8 @@ TOPICS = json.loads((DATA / "topics.json").read_text(encoding="utf-8"))
 AUTHOR_METADATA = json.loads((DATA / "author_metadata.json").read_text(encoding="utf-8"))
 CCF = json.loads((DATA / "ccf.json").read_text(encoding="utf-8"))
 VENUES = json.loads((DATA / "venues.json").read_text(encoding="utf-8"))
-
-AWARDS = {
-    "wang2020deep": {
-        "venue": "IEEE RE 2020",
-        "nameEn": "Distinguished Paper Award",
-        "nameZh": "杰出论文奖",
-    },
-}
-
-PRESENTATIONS = {
-    "wang2026deft": {"venue": "ACL 2026", "format": "oral"},
-}
+HIGHLIGHTS = json.loads((DATA / "highlights.json").read_text(encoding="utf-8"))
+TOPIC_DEFINITIONS = json.loads((DATA / "topic_definitions.json").read_text(encoding="utf-8"))
 
 def clean(value):
     value = value.strip().strip("{}").replace("{", "").replace("}", "")
@@ -151,13 +139,15 @@ def parse(text):
             "topic": TOPICS.get(key, "other"),
             "url": link["url"],
         }
+        if record["topic"] not in TOPIC_DEFINITIONS:
+            raise ValueError(f"Unknown topic {record['topic']!r} for {key}; add it to topic_definitions.json")
         ccf = ccf_for_venue(venue_id)
         if ccf:
             record["ccf"] = ccf
-        if key in AWARDS:
-            record["award"] = AWARDS[key]
-        if key in PRESENTATIONS:
-            record["presentation"] = PRESENTATIONS[key]
+        for kind, detail in HIGHLIGHTS.get(key, {}).items():
+            if kind not in ("award", "presentation"):
+                raise ValueError(f"Unknown highlight type {kind!r} for {key}")
+            record[kind] = {**detail, "venue": f"{short} {record['year']}"}
         records.append(record)
     if non_first_author_review:
         print("Confirm whether these non-first-author papers need * before adding them to content/publications/author_metadata.json:")
@@ -166,6 +156,7 @@ def parse(text):
 
 records = parse(SOURCE.read_text(encoding="utf-8"))
 payload = json.dumps(records, ensure_ascii=False, indent=2)
-TARGET.write_text("window.PUBLICATIONS = " + payload + ";\n", encoding="utf-8")
+topic_payload = json.dumps(TOPIC_DEFINITIONS, ensure_ascii=False, indent=2)
+TARGET.write_text("window.PUBLICATIONS = " + payload + ";\nwindow.PUBLICATION_TOPICS = " + topic_payload + ";\n", encoding="utf-8")
 JSON_TARGET.write_text(payload + "\n", encoding="utf-8")
 print(f"Wrote {len(records)} publications to {TARGET}")

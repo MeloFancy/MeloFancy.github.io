@@ -1,0 +1,6 @@
+{
+  "agent_reliability": {"en": "AI agent quality, safety & behavior analysis", "zh": "智能体质量、安全与行为分析"},
+  "software_quality": {"en": "Traditional software testing & quality", "zh": "传统软件测试与质量保障"},
+  "requirements_feedback": {"en": "Requirements & user feedback", "zh": "需求与用户反馈"},
+  "other": {"en": "Other research", "zh": "其他研究"}
+}

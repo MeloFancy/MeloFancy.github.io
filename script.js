@@ -14,13 +14,11 @@ const translations = {
     ccfMainVenueNote: "Main-conference rating only.",
     ccfRecommendedTitle: "CCF Recommended International Conference and Journal List (7th edition, 2026)",
     ccfChineseJournalTitle: "CCF High-quality Chinese Journal Classification (2025)",
-    serviceLabel: "ACADEMIC SERVICE", serviceTitle: "Academic service", serviceLead: "Program committee and peer-review service.", serviceJournal: "JOURNAL", serviceConference: "CONFERENCE", serviceReviewer: "Reviewer", servicePc: "Program Committee Member", serviceResearchPc: "Research Track Program Committee Member", serviceCcfTitle: "CCF Recommended International Conference and Journal List (7th edition, 2026)",
+    serviceLabel: "ACADEMIC SERVICE", serviceTitle: "Academic service", serviceLead: "Program committee and peer-review service.", serviceJournal: "JOURNAL", serviceConference: "CONFERENCE", serviceReviewer: "Reviewer", servicePc: "Program Committee Member", serviceResearchPc: "Research Track Program Committee Member",
     atlasTitle: "PUBLICATION OVERVIEW", atlasSubtitle: "A quick view of the work over time. Select a year or research direction to explore.",
-    atlasFilter: "SHOW", atlasAll: "All papers", atlasTypeLabel: "Publication type", topicOther: "Other research",
+    atlasFilter: "SHOW", atlasAll: "All papers", atlasTypeLabel: "Publication type",
     atlasTopicLabel: "Research direction", atlasAllTopics: "All directions", atlasChartLabel: "Publications by year",
     atlasShowYears: "Show all years", atlasHideYears: "Show recent years", atlasReset: "Reset filters",
-    topicAgentReliability: "AI agent quality, safety & behavior analysis",
-    topicSoftwareQuality: "Traditional software testing & quality", topicRequirementsFeedback: "Requirements & user feedback",
     searchLabel: "Search publications", searchPlaceholder: "Search title, author, venue…",
     noResults: "No publications match your search.", pubCount: "papers", yearCount: "papers",
     journal: "Journal", conference: "Conference",
@@ -42,13 +40,11 @@ const translations = {
     ccfMainVenueNote: "仅标注主会等级。",
     ccfRecommendedTitle: "CCF 推荐国际学术会议和期刊目录（第七版，2026）",
     ccfChineseJournalTitle: "CCF 高质量中文科技期刊分级目录（2025）",
-    serviceLabel: "ACADEMIC SERVICE", serviceTitle: "学术服务", serviceLead: "学术会议程序委员会与同行评审服务。", serviceJournal: "期刊", serviceConference: "会议", serviceReviewer: "审稿人", servicePc: "程序委员会委员", serviceResearchPc: "Research Track 程序委员会委员", serviceCcfTitle: "CCF 推荐国际学术会议和期刊目录（第七版，2026）",
+    serviceLabel: "ACADEMIC SERVICE", serviceTitle: "学术服务", serviceLead: "学术会议程序委员会与同行评审服务。", serviceJournal: "期刊", serviceConference: "会议", serviceReviewer: "审稿人", servicePc: "程序委员会委员", serviceResearchPc: "Research Track 程序委员会委员",
     atlasTitle: "论文概览", atlasSubtitle: "按年份浏览研究成果；点击年份或研究方向筛选论文。",
-    atlasFilter: "筛选", atlasAll: "全部论文", atlasTypeLabel: "论文类型", topicOther: "其他研究",
+    atlasFilter: "筛选", atlasAll: "全部论文", atlasTypeLabel: "论文类型",
     atlasTopicLabel: "研究方向", atlasAllTopics: "全部方向", atlasChartLabel: "按年份统计的论文",
     atlasShowYears: "展开全部年份", atlasHideYears: "仅看最近年份", atlasReset: "重置筛选",
-    topicAgentReliability: "智能体质量、安全与行为分析",
-    topicSoftwareQuality: "传统软件测试与质量保障", topicRequirementsFeedback: "需求与用户反馈",
     searchLabel: "搜索论文", searchPlaceholder: "搜索标题、作者或发表场所…",
     noResults: "没有找到符合条件的论文。", pubCount: "篇论文", yearCount: "篇",
     journal: "期刊", conference: "会议",
@@ -64,11 +60,9 @@ let selectedYear = null;
 let selectedType = "all";
 let selectedTopic = null;
 let showAllYears = false;
-const topicLabels = {
-  agent_reliability: "topicAgentReliability",
-  software_quality: "topicSoftwareQuality",
-  requirements_feedback: "topicRequirementsFeedback",
-  other: "topicOther"
+let topicLabels = window.PUBLICATION_TOPICS || {};
+const serviceRoleLabels = {
+  reviewer: "serviceReviewer", programCommittee: "servicePc", researchTrackProgramCommittee: "serviceResearchPc"
 };
 
 function escapeHTML(value) {
@@ -96,8 +90,7 @@ function renderAcademicService(service) {
   const rows = service.entries || [];
   list.innerHTML = rows.map(item => {
     const tr = translations[language];
-    const role = item.role?.includes("Research Track") ? tr.serviceResearchPc
-      : item.role?.includes("Program Committee") ? tr.servicePc : tr.serviceReviewer;
+    const role = tr[serviceRoleLabels[item.role]] || item.role;
     const kindLabel = item.kind === "journal" ? tr.serviceJournal : tr.serviceConference;
     const abbreviation = escapeHTML(item.abbreviation || item.venue);
     const venueName = venueHTML(item.venue, item.abbreviation);
@@ -105,11 +98,11 @@ function renderAcademicService(service) {
       ? `<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${venueName}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`
       : `<span>${venueName}</span>`;
     const ccfTitle = item.mainVenueOnly ? tr.ccfMainVenueNote
-      : item.ccfList === "chinese-journals-2025" ? tr.ccfChineseJournalTitle : tr.serviceCcfTitle;
+      : item.ccfList === "chinese-journals-2025" ? tr.ccfChineseJournalTitle : tr.ccfRecommendedTitle;
     const ccfBadge = item.ccf
       ? `<span class="service-ccf" title="${ccfTitle}">${escapeHTML(item.ccf)}</span>`
       : "";
-    return `<article class="service-row"><span class="service-kind-icon ${item.kind}" role="img" aria-label="${kindLabel}" title="${kindLabel}">${paperTypeIcon(item.kind)}</span><div class="service-main"><div class="service-heading"><span class="service-abbreviation">${abbreviation}</span><strong class="service-role">${role}</strong><span class="service-year">${item.year ? escapeHTML(item.year) : ""}</span></div><p class="service-venue">${fullVenueLink}${ccfBadge}</p></div></article>`;
+    return `<article class="service-row"><span class="service-kind-icon ${item.kind}" role="img" aria-label="${kindLabel}" title="${kindLabel}">${paperTypeIcon(item.kind)}</span><div class="service-main"><div class="service-heading"><span class="service-abbreviation">${abbreviation}</span><strong class="service-role">${escapeHTML(role)}</strong><span class="service-year">${item.year ? escapeHTML(item.year) : ""}</span></div><p class="service-venue">${fullVenueLink}${ccfBadge}</p></div></article>`;
   }).join("");
 }
 
@@ -162,7 +155,7 @@ function ccfHTML(ccf) {
 }
 
 function topicName(topic) {
-  return translations[language][topicLabels[topic]] || topic;
+  return topicLabels[topic]?.[language] || topic;
 }
 
 function paperTypeIcon(type) {
@@ -332,11 +325,19 @@ loadAcademicService();
 
 async function refreshPublications() {
   try {
-    const response = await fetch("publications.json", {cache: "no-store"});
+    const [response, topicsResponse] = await Promise.all([
+      fetch("publications.json", {cache: "no-store"}),
+      fetch("content/publications/topic_definitions.json", {cache: "no-store"}).catch(() => null)
+    ]);
     if (!response.ok) return;
     const next = await response.json();
     if (!Array.isArray(next) || !next.every(pub => pub.key && pub.title && pub.year && pub.url && pub.topic)) return;
-    if (JSON.stringify(next) === JSON.stringify(pubs)) return;
+    const candidateTopics = topicsResponse?.ok ? await topicsResponse.json() : null;
+    const nextTopics = candidateTopics && typeof candidateTopics === "object" && !Array.isArray(candidateTopics)
+      && Object.values(candidateTopics).every(item => item?.en && item?.zh) ? candidateTopics : topicLabels;
+    const topicsChanged = JSON.stringify(nextTopics) !== JSON.stringify(topicLabels);
+    if (topicsChanged) topicLabels = nextTopics;
+    if (!topicsChanged && JSON.stringify(next) === JSON.stringify(pubs)) return;
     pubs = next;
     if (selectedYear !== null && !pubs.some(pub => Number(pub.year) === selectedYear)) selectedYear = null;
     if (selectedTopic !== null && !pubs.some(pub => pub.topic === selectedTopic)) selectedTopic = null;

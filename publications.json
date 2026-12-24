@@ -60,8 +60,8 @@
       "label": "CCF-A"
     },
     "presentation": {
-      "venue": "ACL 2026",
-      "format": "oral"
+      "format": "oral",
+      "venue": "ACL 2026"
     }
   },
   {
@@ -398,9 +398,9 @@
       "label": "CCF-B"
     },
     "award": {
-      "venue": "IEEE RE 2020",
       "nameEn": "Distinguished Paper Award",
-      "nameZh": "杰出论文奖"
+      "nameZh": "杰出论文奖",
+      "venue": "RE 2020"
     }
   },
   {
