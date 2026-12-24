@@ -1,5 +1,5 @@
 {
-  "wang2026flat": {"url": "https://arxiv.org/abs/2602.23701", "venue": "IEEE Transactions on Software Engineering", "type": "journal", "title": "From Flat Logs to Dependency Graphs: Hierarchical Failure Attribution for LLM Multi-Agent Systems"},
+  "wang2026flat": {"url": "https://arxiv.org/abs/2602.23701"},
   "wang2026survey": {"url": "https://doi.org/10.1109/TSE.2026.3717765", "venue": "IEEE Transactions on Software Engineering", "type": "journal"},
   "chen2026adversarial": {"url": "https://doi.org/10.1609/aaai.v40i35.40176"},
   "wang2026deft": {"url": "https://aclanthology.org/2026.acl-long.1363/"},
