@@ -149,7 +149,7 @@ function paperTypeIcon(type) {
 }
 
 function paperMatchesQuery(pub, query) {
-  return !query || [pub.title, pub.authors, pub.venue, pub.year, pub.type]
+  return !query || [pub.title, pub.authors, pub.venue, pub.shortVenue, pub.year, pub.type]
     .join(" ").toLocaleLowerCase().includes(query);
 }
 

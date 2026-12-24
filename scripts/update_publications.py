@@ -16,6 +16,7 @@ OVERRIDES = json.loads((DATA / "overrides.json").read_text(encoding="utf-8"))
 TOPICS = json.loads((DATA / "topics.json").read_text(encoding="utf-8"))
 AUTHOR_METADATA = json.loads((DATA / "author_metadata.json").read_text(encoding="utf-8"))
 CCF = json.loads((DATA / "ccf.json").read_text(encoding="utf-8"))
+VENUES = json.loads((DATA / "venues.json").read_text(encoding="utf-8"))
 
 AWARDS = {
     "wang2020deep": {
@@ -35,20 +36,35 @@ def clean(value):
     return re.sub(r"\s+", " ", value)
 
 def resolve_venue(venue):
-    """Match venue names across years and spellings; specific tracks come first."""
-    for alias in CCF["venueAliases"]:
-        if re.search(alias["pattern"], clean(venue), re.I):
-            return alias
+    """Resolve a BibTeX name to a venue ID, checking tracks before parents."""
+    normalized = clean(venue)
+    for group in ("tracks", "venues"):
+        for venue_id, entry in VENUES[group].items():
+            names = (venue_id, entry["name"], entry["short"])
+            if any(normalized.casefold() == name.casefold() for name in names) or any(
+                re.search(pattern, normalized, re.I) for pattern in entry["patterns"]
+            ):
+                return venue_id
     return None
 
-def ccf_for_venue(alias):
-    if not alias:
+def venue_record(venue_id):
+    if venue_id in VENUES["tracks"]:
+        track = VENUES["tracks"][venue_id]
+        parent = VENUES["venues"][track["parent"]]
+        return {**track, "type": parent["type"]}
+    if venue_id in VENUES["venues"]:
+        return VENUES["venues"][venue_id]
+    raise ValueError(f"Unknown venue ID: {venue_id!r}")
+
+def ccf_for_venue(venue_id):
+    if not venue_id:
         return None
-    rating = CCF["venues"].get(alias["venue"])
+    track = VENUES["tracks"].get(venue_id)
+    rating = CCF["venues"].get(track["parent"] if track else venue_id)
     if not rating:
-        raise ValueError(f"Unknown CCF venue key {alias['venue']!r}")
+        return None
     result = {"label": rating["label"]}
-    if alias.get("mainVenueOnly"):
+    if track:
         result["label"] += "†"
         result["source"] = "main-venue"
     elif rating.get("list") == "chinese-journals-2025":
@@ -84,11 +100,11 @@ def parse(text):
         key = match.group(2).strip()
         link = LINKS.get(key)
         override = OVERRIDES.get(key, {})
-        venue = override.get("venue") or fields.get("booktitle") or fields.get("journal") or "Manuscript"
-        venue_alias = resolve_venue(venue)
-        acronym = re.search(r"\(([A-Z][A-Z0-9-]+)\)\s*$", venue)
-        short = (venue_alias.get("shortVenue", venue_alias["venue"]) if venue_alias
-                 else acronym.group(1) if acronym else venue)
+        source_venue = fields.get("booktitle") or fields.get("journal") or "Manuscript"
+        venue_id = override.get("venueId") or resolve_venue(source_venue)
+        venue_info = venue_record(venue_id) if venue_id else None
+        venue = venue_info["name"] if venue_info else source_venue
+        short = venue_info["short"] if venue_info else source_venue
         authors = []
         for author in fields.get("author", "").split(" and "):
             author = clean(author)
@@ -108,8 +124,10 @@ def parse(text):
                 else author.rstrip("*")
                 for index, author in enumerate(authors)
             ]
-        if (re.search(r"\barxiv\b", venue, re.I) or venue == "Manuscript") and not override.get("venue"):
+        if not venue_id and (re.search(r"\barxiv\b", source_venue, re.I) or source_venue == "Manuscript"):
             continue
+        if not venue_id:
+            raise ValueError(f"Unknown venue {source_venue!r} for {key}; add it to content/publications/venues.json")
         own_names = {"Yawen Wang", "王亚文"}
         if any(author.rstrip("*") in own_names for author in authors[1:]) and key not in AUTHOR_METADATA.get("reviewedNonFirstAuthors", []):
             non_first_author_review.append(key)
@@ -125,13 +143,14 @@ def parse(text):
             "title": fields.get("title", ""),
             "authors": ", ".join(authors),
             "venue": venue,
+            "venueId": venue_id,
             "shortVenue": short,
             "year": override.get("year", int(fields.get("year", "0"))),
-            "type": override.get("type") or ("journal" if match.group(1).lower() == "article" else "conference"),
+            "type": venue_info["type"] if venue_info else ("journal" if match.group(1).lower() == "article" else "conference"),
             "topic": TOPICS.get(key, "other"),
             "url": link["url"],
         }
-        ccf = ccf_for_venue(venue_alias)
+        ccf = ccf_for_venue(venue_id)
         if ccf:
             record["ccf"] = ccf
         if key in AWARDS:

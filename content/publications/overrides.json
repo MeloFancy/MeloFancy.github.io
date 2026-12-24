@@ -1,11 +1,9 @@
 {
   "wang2026survey": {
-    "venue": "IEEE Transactions on Software Engineering",
-    "type": "journal"
+    "venueId": "TSE"
   },
   "chen2026orchjail": {
-    "venue": "Proceedings of the 43rd International Conference on Machine Learning",
-    "type": "conference"
+    "venueId": "ICML"
   },
   "ma2024diversity": {
     "year": 2025

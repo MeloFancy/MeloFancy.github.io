@@ -6,36 +6,15 @@
     "EMNLP": {"label": "CCF-B", "list": "international-2026"},
     "ICML": {"label": "CCF-A", "list": "international-2026"},
     "TOSEM": {"label": "CCF-A", "list": "international-2026"},
-    "Information and Software Technology": {"label": "CCF-B", "list": "international-2026"},
+    "IST": {"label": "CCF-B", "list": "international-2026"},
     "ICSE": {"label": "CCF-A", "list": "international-2026"},
     "QRS": {"label": "CCF-C", "list": "international-2026"},
     "ISSTA": {"label": "CCF-A", "list": "international-2026"},
     "ISSRE": {"label": "CCF-B", "list": "international-2026"},
     "ESEM": {"label": "CCF-B", "list": "international-2026"},
-    "Requirements Engineering": {"label": "CCF-B", "list": "international-2026"},
+    "RE-Journal": {"label": "CCF-B", "list": "international-2026"},
     "RE": {"label": "CCF-B", "list": "international-2026"},
     "FSE": {"label": "CCF-A", "list": "international-2026"},
-    "软件学报": {"label": "CCF-T1", "list": "chinese-journals-2025"}
-  },
-  "venueAliases": [
-    {"pattern": "\\bFindings\\b.*(?:\\bEMNLP\\b|Empirical Methods in Natural Language Processing)|\\bEMNLP\\b.*\\bFindings\\b", "venue": "EMNLP", "shortVenue": "EMNLP Findings", "mainVenueOnly": true},
-    {"pattern": "\\bFindings\\b.*(?:Association for Computational Linguistics|\\bACL\\b)", "venue": "ACL", "shortVenue": "ACL Findings", "mainVenueOnly": true},
-    {"pattern": "(?:\\bQRS-C\\b|Software Quality, Reliability, and Security Companion)", "venue": "QRS", "shortVenue": "QRS Companion (QRS-C)", "mainVenueOnly": true},
-    {"pattern": "IEEE Transactions on Software Engineering|^TSE$", "venue": "TSE"},
-    {"pattern": "AAAI Conference on Artificial Intelligence|^AAAI$", "venue": "AAAI"},
-    {"pattern": "Annual Meeting of the Association for Computational Linguistics|^ACL$", "venue": "ACL"},
-    {"pattern": "Empirical Methods in Natural Language Processing|^EMNLP$", "venue": "EMNLP"},
-    {"pattern": "International Conference on Machine Learning|^ICML$", "venue": "ICML"},
-    {"pattern": "ACM Transactions on Software Engineering and Methodology|^TOSEM$", "venue": "TOSEM"},
-    {"pattern": "^Information and Software Technology$", "venue": "Information and Software Technology"},
-    {"pattern": "International Conference on Software Engineering|^ICSE$", "venue": "ICSE"},
-    {"pattern": "International Conference on Software Quality, Reliability, and Security|^QRS$", "venue": "QRS"},
-    {"pattern": "International Symposium on Software Testing and Analysis|^ISSTA$", "venue": "ISSTA"},
-    {"pattern": "International Symposium on Software Reliability Engineering|^ISSRE$", "venue": "ISSRE"},
-    {"pattern": "International Symposium on Empirical Software Engineering and Measurement|^ESEM$", "venue": "ESEM"},
-    {"pattern": "^Requirements Engineering$", "venue": "Requirements Engineering"},
-    {"pattern": "International Requirements Engineering Conference|^RE$", "venue": "RE"},
-    {"pattern": "(?:European Software Engineering Conference|Foundations of Software Engineering)|^FSE$", "venue": "FSE"},
-    {"pattern": "^软件学报$", "venue": "软件学报"}
-  ]
+    "JOS": {"label": "CCF-T1", "list": "chinese-journals-2025"}
+  }
 }
