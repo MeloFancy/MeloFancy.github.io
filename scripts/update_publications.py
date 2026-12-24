@@ -17,20 +17,6 @@ TOPICS = json.loads((DATA / "topics.json").read_text(encoding="utf-8"))
 AUTHOR_METADATA = json.loads((DATA / "author_metadata.json").read_text(encoding="utf-8"))
 CCF = json.loads((DATA / "ccf.json").read_text(encoding="utf-8"))
 
-SHORT_VENUES = {
-    "Findings of the Association for Computational Linguistics: EMNLP": "EMNLP",
-    "Empirical Methods in Natural Language Processing": "EMNLP",
-    "International Conference on Machine Learning": "ICML",
-    "Association for Computational Linguistics": "ACL",
-    "AAAI Conference on Artificial Intelligence": "AAAI",
-    "IEEE Transactions on Software Engineering": "TSE",
-    "ACM Transactions on Software Engineering and Methodology": "TOSEM",
-    "international symposium on software testing and analysis": "ISSTA",
-    "international conference on software engineering": "ICSE",
-    "European Software Engineering Conference": "FSE",
-    "arXiv": "arXiv",
-}
-
 AWARDS = {
     "wang2020deep": {
         "venue": "IEEE RE 2020",
@@ -48,22 +34,26 @@ def clean(value):
     value = value.replace(r"\textendash", "–").replace(r"\textemdash", "—").replace(r"\&", "&")
     return re.sub(r"\s+", " ", value)
 
-def ccf_for_venue(venue):
-    """Resolve a publication venue to its maintained CCF venue record."""
-    normalized = clean(venue).casefold()
+def resolve_venue(venue):
+    """Match venue names across years and spellings; specific tracks come first."""
     for alias in CCF["venueAliases"]:
-        if alias["match"].casefold() in normalized:
-            rating = CCF["venues"].get(alias["venue"])
-            if not rating:
-                raise ValueError(f"Unknown CCF venue key {alias['venue']!r} for {venue!r}")
-            result = {"label": rating["label"]}
-            if alias.get("mainVenueOnly"):
-                result["label"] += "†"
-                result["source"] = "main-venue"
-            elif rating.get("list") == "chinese-journals-2025":
-                result["source"] = "chinese-journal-2025"
-            return result
+        if re.search(alias["pattern"], clean(venue), re.I):
+            return alias
     return None
+
+def ccf_for_venue(alias):
+    if not alias:
+        return None
+    rating = CCF["venues"].get(alias["venue"])
+    if not rating:
+        raise ValueError(f"Unknown CCF venue key {alias['venue']!r}")
+    result = {"label": rating["label"]}
+    if alias.get("mainVenueOnly"):
+        result["label"] += "†"
+        result["source"] = "main-venue"
+    elif rating.get("list") == "chinese-journals-2025":
+        result["source"] = "chinese-journal-2025"
+    return result
 
 def parse(text):
     records = []
@@ -95,7 +85,10 @@ def parse(text):
         link = LINKS.get(key)
         override = OVERRIDES.get(key, {})
         venue = override.get("venue") or fields.get("booktitle") or fields.get("journal") or "Manuscript"
-        short = next((abbr for name, abbr in SHORT_VENUES.items() if name.lower() in venue.lower()), venue)
+        venue_alias = resolve_venue(venue)
+        acronym = re.search(r"\(([A-Z][A-Z0-9-]+)\)\s*$", venue)
+        short = (venue_alias.get("shortVenue", venue_alias["venue"]) if venue_alias
+                 else acronym.group(1) if acronym else venue)
         authors = []
         for author in fields.get("author", "").split(" and "):
             author = clean(author)
@@ -115,7 +108,7 @@ def parse(text):
                 else author.rstrip("*")
                 for index, author in enumerate(authors)
             ]
-        if (short == "arXiv" or venue == "Manuscript") and not override.get("venue"):
+        if (re.search(r"\barxiv\b", venue, re.I) or venue == "Manuscript") and not override.get("venue"):
             continue
         own_names = {"Yawen Wang", "王亚文"}
         if any(author.rstrip("*") in own_names for author in authors[1:]) and key not in AUTHOR_METADATA.get("reviewedNonFirstAuthors", []):
@@ -138,7 +131,7 @@ def parse(text):
             "topic": TOPICS.get(key, "other"),
             "url": link["url"],
         }
-        ccf = ccf_for_venue(venue)
+        ccf = ccf_for_venue(venue_alias)
         if ccf:
             record["ccf"] = ccf
         if key in AWARDS:
