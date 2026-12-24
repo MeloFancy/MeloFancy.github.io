@@ -126,7 +126,7 @@ def parse(text):
                 raise ValueError(f"No publication page for {match.group(2).strip()}; add a DOI, URL, or link override")
         record = {
             "key": key,
-            "title": (link or {}).get("title") or fields.get("title", ""),
+            "title": fields.get("title", ""),
             "authors": ", ".join(authors),
             "venue": venue,
             "shortVenue": short,

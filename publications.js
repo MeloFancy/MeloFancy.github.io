@@ -69,7 +69,7 @@ window.PUBLICATIONS = [
     "year": 2026,
     "type": "journal",
     "topic": "agent_reliability",
-    "url": "https://arxiv.org/abs/2602.23701",
+    "url": "https://doi.org/10.1109/TSE.2026.3765283",
     "ccf": {
       "label": "CCF-A"
     }
@@ -210,7 +210,7 @@ window.PUBLICATIONS = [
     "year": 2025,
     "type": "journal",
     "topic": "agent_reliability",
-    "url": "https://www.jos.org.cn/jos/article/abstract/7320?st=article_issue",
+    "url": "https://doi.org/10.13328/j.cnki.jos.007320",
     "ccf": {
       "label": "CCF-T1",
       "source": "chinese-journal-2025"
@@ -296,7 +296,7 @@ window.PUBLICATIONS = [
     "year": 2023,
     "type": "journal",
     "topic": "requirements_feedback",
-    "url": "https://www.jos.org.cn/1000-9825/6697.htm",
+    "url": "https://doi.org/10.13328/j.cnki.jos.006697",
     "ccf": {
       "label": "CCF-T1",
       "source": "chinese-journal-2025"
