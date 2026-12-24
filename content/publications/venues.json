@@ -14,10 +14,9 @@
     "ESEM": {"name": "ACM/IEEE International Symposium on Empirical Software Engineering and Measurement", "short": "ESEM", "type": "conference", "patterns": ["International Symposium on Empirical Software Engineering and Measurement|^ESEM$"]},
     "RE-Journal": {"name": "Requirements Engineering", "short": "Requirements Engineering", "type": "journal", "patterns": ["^Requirements Engineering$"]},
     "RE": {"name": "IEEE International Requirements Engineering Conference", "short": "RE", "type": "conference", "patterns": ["International Requirements Engineering Conference|^RE$"]},
-    "FSE": {"name": "ACM International Conference on the Foundations of Software Engineering", "short": "FSE", "type": "conference", "patterns": ["International Conference on the Foundations of Software Engineering|^FSE$"]},
+    "FSE": {"name": "ACM International Conference on the Foundations of Software Engineering", "short": "FSE", "type": "conference", "patterns": ["International Conference on the Foundations of Software Engineering|^FSE$", "European Software Engineering Conference.*Foundations of Software Engineering|^ESEC/FSE$"]},
     "JOS": {"name": "软件学报", "short": "软件学报", "type": "journal", "patterns": ["^软件学报$"]},
-    "DSA": {"name": "International Conference on Dependable Systems and Their Applications", "short": "DSA", "type": "conference", "patterns": ["International Conference on Dependable Systems and Their Applications|^DSA$"]},
-    "ESEC-FSE": {"name": "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering", "short": "ESEC/FSE", "type": "conference", "ccfVenueId": "FSE", "patterns": ["European Software Engineering Conference.*Foundations of Software Engineering|^ESEC/FSE$"]}
+    "DSA": {"name": "International Conference on Dependable Systems and Their Applications", "short": "DSA", "type": "conference", "patterns": ["International Conference on Dependable Systems and Their Applications|^DSA$"]}
   },
   "tracks": {
     "EMNLP-Findings": {"name": "Findings of the Association for Computational Linguistics: EMNLP", "short": "EMNLP Findings", "parent": "EMNLP", "patterns": ["\\bFindings\\b.*(?:\\bEMNLP\\b|Empirical Methods in Natural Language Processing)|\\bEMNLP\\b.*\\bFindings\\b"]},

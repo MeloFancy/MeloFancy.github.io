@@ -60,8 +60,7 @@ def ccf_for_venue(venue_id):
     if not venue_id:
         return None
     track = VENUES["tracks"].get(venue_id)
-    venue = VENUES["venues"].get(venue_id, {})
-    rating_id = track["parent"] if track else venue.get("ccfVenueId", venue_id)
+    rating_id = track["parent"] if track else venue_id
     rating = CCF["venues"].get(rating_id)
     if not rating:
         return None
