@@ -87,10 +87,7 @@ function renderAcademicService(service) {
   academicService = service;
   const list = document.getElementById("service-list");
   if (!list || !service?.displayOnPage) return;
-  const rows = [
-    ...(service.journalReviewing || []).map(item => ({...item, kind: "journal"})),
-    ...(service.conferenceReviewing || []).map(item => ({...item, kind: "conference"}))
-  ];
+  const rows = service.entries || [];
   list.innerHTML = rows.map(item => {
     const tr = translations[language];
     const role = item.role?.includes("Research Track") ? tr.serviceResearchPc
@@ -101,8 +98,10 @@ function renderAcademicService(service) {
     const fullVenueLink = item.url
       ? `<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${venueName}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`
       : `<span>${venueName}</span>`;
+    const ccfTitle = item.mainVenueOnly ? tr.ccfMainVenueNote
+      : item.ccfList === "chinese-journals-2025" ? tr.ccfChineseJournalTitle : tr.serviceCcfTitle;
     const ccfBadge = item.ccf
-      ? `<span class="service-ccf" title="${tr.serviceCcfTitle}">${escapeHTML(item.ccf)}</span>`
+      ? `<span class="service-ccf" title="${ccfTitle}">${escapeHTML(item.ccf)}</span>`
       : "";
     return `<article class="service-row"><span class="service-kind-icon ${item.kind}" role="img" aria-label="${kindLabel}" title="${kindLabel}">${paperTypeIcon(item.kind)}</span><div class="service-main"><div class="service-heading"><span class="service-abbreviation">${abbreviation}</span><strong class="service-role">${role}</strong><span class="service-year">${item.year ? escapeHTML(item.year) : ""}</span></div><p class="service-venue">${fullVenueLink}${ccfBadge}</p></div></article>`;
   }).join("");
@@ -110,10 +109,28 @@ function renderAcademicService(service) {
 
 async function loadAcademicService() {
   try {
-    const response = await fetch("content/academic-service.json", {cache: "no-store"});
-    if (response.ok) renderAcademicService(await response.json());
+    const paths = ["content/academic-service.json", "content/publications/venues.json", "content/publications/ccf.json"];
+    const [service, registry, ratings] = await Promise.all(paths.map(async path => {
+      const response = await fetch(path, {cache: "no-store"});
+      if (!response.ok) throw new Error(`Could not load ${path}`);
+      return response.json();
+    }));
+    const entries = (service.entries || []).flatMap(item => {
+      const track = registry.tracks[item.venueId];
+      const venue = track || registry.venues[item.venueId];
+      const parent = track ? registry.venues[track.parent] : venue;
+      if (!venue || !parent) {
+        console.warn("Unknown academic service venue:", item.venueId);
+        return [];
+      }
+      const rating = ratings.venues[track ? track.parent : item.venueId];
+      return [{...item, venue: venue.name, abbreviation: venue.short, kind: parent.type,
+        ccf: rating ? rating.label + (track ? "†" : "") : null,
+        ccfList: rating?.list, mainVenueOnly: Boolean(track)}];
+    });
+    renderAcademicService({...service, entries});
   } catch (_) {
-    // Academic service entries remain hidden if the content file is unavailable.
+    // Academic service entries remain hidden if the content files are unavailable.
   }
 }
 
