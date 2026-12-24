@@ -12,11 +12,13 @@ SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_BIB
 TARGET = ROOT / "publications.js"
 JSON_TARGET = ROOT / "publications.json"
 LINKS = json.loads((DATA / "links.json").read_text(encoding="utf-8"))
+OVERRIDES = json.loads((DATA / "overrides.json").read_text(encoding="utf-8"))
 TOPICS = json.loads((DATA / "topics.json").read_text(encoding="utf-8"))
 AUTHOR_METADATA = json.loads((DATA / "author_metadata.json").read_text(encoding="utf-8"))
 CCF = json.loads((DATA / "ccf.json").read_text(encoding="utf-8"))
 
 SHORT_VENUES = {
+    "Findings of the Association for Computational Linguistics: EMNLP": "EMNLP",
     "Empirical Methods in Natural Language Processing": "EMNLP",
     "International Conference on Machine Learning": "ICML",
     "Association for Computational Linguistics": "ACL",
@@ -89,9 +91,10 @@ def parse(text):
                     field_depth -= 1
                 i += 1
             fields[field.group(1).lower()] = clean(block[value_start:i - 1])
-        link = LINKS.get(match.group(2).strip())
         key = match.group(2).strip()
-        venue = (link or {}).get("venue") or fields.get("booktitle") or fields.get("journal") or "Manuscript"
+        link = LINKS.get(key)
+        override = OVERRIDES.get(key, {})
+        venue = override.get("venue") or fields.get("booktitle") or fields.get("journal") or "Manuscript"
         short = next((abbr for name, abbr in SHORT_VENUES.items() if name.lower() in venue.lower()), venue)
         authors = []
         for author in fields.get("author", "").split(" and "):
@@ -112,7 +115,7 @@ def parse(text):
                 else author.rstrip("*")
                 for index, author in enumerate(authors)
             ]
-        if (short == "arXiv" or venue == "Manuscript") and not (link and link.get("venue")):
+        if (short == "arXiv" or venue == "Manuscript") and not override.get("venue"):
             continue
         own_names = {"Yawen Wang", "王亚文"}
         if any(author.rstrip("*") in own_names for author in authors[1:]) and key not in AUTHOR_METADATA.get("reviewedNonFirstAuthors", []):
@@ -130,8 +133,8 @@ def parse(text):
             "authors": ", ".join(authors),
             "venue": venue,
             "shortVenue": short,
-            "year": link.get("year", int(fields.get("year", "0"))),
-            "type": (link or {}).get("type") or ("journal" if match.group(1).lower() == "article" else "conference"),
+            "year": override.get("year", int(fields.get("year", "0"))),
+            "type": override.get("type") or ("journal" if match.group(1).lower() == "article" else "conference"),
             "topic": TOPICS.get(key, "other"),
             "url": link["url"],
         }

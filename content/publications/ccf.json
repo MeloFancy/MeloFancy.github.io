@@ -21,6 +21,7 @@
     {"match": "IEEE Transactions on Software Engineering", "venue": "TSE"},
     {"match": "Proceedings of the AAAI Conference on Artificial Intelligence", "venue": "AAAI"},
     {"match": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics", "venue": "ACL"},
+    {"match": "Findings of the Association for Computational Linguistics: EMNLP", "venue": "EMNLP", "mainVenueOnly": true},
     {"match": "Findings of the Association for Computational Linguistics", "venue": "ACL", "mainVenueOnly": true},
     {"match": "Findings of EMNLP", "venue": "EMNLP", "mainVenueOnly": true},
     {"match": "Proceedings of the 43rd International Conference on Machine Learning", "venue": "ICML"},
