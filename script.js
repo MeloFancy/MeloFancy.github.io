@@ -77,6 +77,12 @@ function escapeHTML(value) {
   })[char]);
 }
 
+function venueHTML(name, abbreviation) {
+  const suffix = abbreviation && abbreviation.toLocaleLowerCase() !== name.toLocaleLowerCase()
+    ? ` (${abbreviation})` : "";
+  return escapeHTML(name + suffix);
+}
+
 function authorHTML(authors) {
   return escapeHTML(authors)
     .replace(/Yawen Wang|王亚文/g, name => "<strong>" + name + "</strong>")
@@ -94,7 +100,7 @@ function renderAcademicService(service) {
       : item.role?.includes("Program Committee") ? tr.servicePc : tr.serviceReviewer;
     const kindLabel = item.kind === "journal" ? tr.serviceJournal : tr.serviceConference;
     const abbreviation = escapeHTML(item.abbreviation || item.venue);
-    const venueName = escapeHTML(item.venue);
+    const venueName = venueHTML(item.venue, item.abbreviation);
     const fullVenueLink = item.url
       ? `<a href="${escapeHTML(item.url)}" target="_blank" rel="noopener noreferrer">${venueName}<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`
       : `<span>${venueName}</span>`;
@@ -234,7 +240,7 @@ function renderPublications() {
           <div>
             <h4><a href="${escapeHTML(pub.url)}" target="_blank" rel="noopener noreferrer" data-umami-event="publication-open" data-umami-event-paper="${escapeHTML(pub.key)}">${escapeHTML(pub.title)} <span aria-hidden="true">↗</span></a></h4>
             <p>${authorHTML(pub.authors)}</p>
-            <p class="publication-venue">${escapeHTML(pub.venue)} ${ccfHTML(pub.ccf)}</p>
+            <p class="publication-venue">${venueHTML(pub.venue, pub.shortVenue)} ${ccfHTML(pub.ccf)}</p>
             ${awardHTML(pub.award)}
             ${presentationHTML(pub.presentation)}
           </div>
