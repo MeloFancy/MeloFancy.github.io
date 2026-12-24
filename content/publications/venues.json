@@ -20,7 +20,7 @@
   },
   "tracks": {
     "EMNLP-Findings": {"name": "Findings of the Association for Computational Linguistics: EMNLP", "short": "EMNLP Findings", "parent": "EMNLP", "patterns": ["\\bFindings\\b.*(?:\\bEMNLP\\b|Empirical Methods in Natural Language Processing)|\\bEMNLP\\b.*\\bFindings\\b"]},
-    "ACL-Findings": {"name": "Findings of the Association for Computational Linguistics: ACL", "short": "ACL Findings", "parent": "ACL", "patterns": ["\\bFindings\\b.*(?:Association for Computational Linguistics|\\bACL\\b)"]},
+    "ACL-Findings": {"name": "Findings of the Association for Computational Linguistics: ACL", "short": "ACL Findings", "parent": "ACL", "patterns": ["\\bFindings\\b.*\\bACL\\b|\\bACL\\b.*\\bFindings\\b"]},
     "QRS-C": {"name": "IEEE International Conference on Software Quality, Reliability, and Security Companion", "short": "QRS Companion", "parent": "QRS", "patterns": ["(?:\\bQRS-C\\b|Software Quality, Reliability, and Security Companion)"]}
   }
 }
