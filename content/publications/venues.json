@@ -7,16 +7,17 @@
     "ICML": {"name": "International Conference on Machine Learning", "short": "ICML", "type": "conference", "patterns": ["International Conference on Machine Learning|^ICML$"]},
     "TOSEM": {"name": "ACM Transactions on Software Engineering and Methodology", "short": "TOSEM", "type": "journal", "patterns": ["ACM Transactions on Software Engineering and Methodology|^TOSEM$"]},
     "IST": {"name": "Information and Software Technology", "short": "Information and Software Technology", "type": "journal", "patterns": ["^Information and Software Technology$"]},
-    "ICSE": {"name": "International Conference on Software Engineering", "short": "ICSE", "type": "conference", "patterns": ["International Conference on Software Engineering|^ICSE$"]},
+    "ICSE": {"name": "IEEE/ACM International Conference on Software Engineering", "short": "ICSE", "type": "conference", "patterns": ["International Conference on Software Engineering|^ICSE$"]},
     "QRS": {"name": "IEEE International Conference on Software Quality, Reliability, and Security", "short": "QRS", "type": "conference", "patterns": ["International Conference on Software Quality, Reliability, and Security|^QRS$"]},
     "ISSTA": {"name": "ACM SIGSOFT International Symposium on Software Testing and Analysis", "short": "ISSTA", "type": "conference", "patterns": ["International Symposium on Software Testing and Analysis|^ISSTA$"]},
     "ISSRE": {"name": "IEEE International Symposium on Software Reliability Engineering", "short": "ISSRE", "type": "conference", "patterns": ["International Symposium on Software Reliability Engineering|^ISSRE$"]},
-    "ESEM": {"name": "International Symposium on Empirical Software Engineering and Measurement", "short": "ESEM", "type": "conference", "patterns": ["International Symposium on Empirical Software Engineering and Measurement|^ESEM$"]},
+    "ESEM": {"name": "ACM/IEEE International Symposium on Empirical Software Engineering and Measurement", "short": "ESEM", "type": "conference", "patterns": ["International Symposium on Empirical Software Engineering and Measurement|^ESEM$"]},
     "RE-Journal": {"name": "Requirements Engineering", "short": "Requirements Engineering", "type": "journal", "patterns": ["^Requirements Engineering$"]},
     "RE": {"name": "IEEE International Requirements Engineering Conference", "short": "RE", "type": "conference", "patterns": ["International Requirements Engineering Conference|^RE$"]},
-    "FSE": {"name": "Foundations of Software Engineering", "short": "FSE", "type": "conference", "patterns": ["(?:European Software Engineering Conference|Foundations of Software Engineering)|^FSE$"]},
+    "FSE": {"name": "ACM International Conference on the Foundations of Software Engineering", "short": "FSE", "type": "conference", "patterns": ["International Conference on the Foundations of Software Engineering|^FSE$"]},
     "JOS": {"name": "软件学报", "short": "软件学报", "type": "journal", "patterns": ["^软件学报$"]},
-    "DSA": {"name": "International Conference on Dependable Systems and Their Applications", "short": "DSA", "type": "conference", "patterns": ["International Conference on Dependable Systems and Their Applications|^DSA$"]}
+    "DSA": {"name": "International Conference on Dependable Systems and Their Applications", "short": "DSA", "type": "conference", "patterns": ["International Conference on Dependable Systems and Their Applications|^DSA$"]},
+    "ESEC-FSE": {"name": "ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering", "short": "ESEC/FSE", "type": "conference", "ccfVenueId": "FSE", "patterns": ["European Software Engineering Conference.*Foundations of Software Engineering|^ESEC/FSE$"]}
   },
   "tracks": {
     "EMNLP-Findings": {"name": "Findings of the Association for Computational Linguistics: EMNLP", "short": "EMNLP Findings", "parent": "EMNLP", "patterns": ["\\bFindings\\b.*(?:\\bEMNLP\\b|Empirical Methods in Natural Language Processing)|\\bEMNLP\\b.*\\bFindings\\b"]},
